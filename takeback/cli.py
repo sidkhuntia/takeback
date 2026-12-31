@@ -6,6 +6,7 @@ import argparse
 import asyncio
 import logging
 import os
+import signal
 import sys
 from pathlib import Path
 
@@ -99,10 +100,13 @@ async def _serve(a: argparse.Namespace) -> None:
         await runner.setup()
         await web.TCPSite(runner, "127.0.0.1", a.port, shutdown_timeout=2).start()
         print(f"http://127.0.0.1:{a.port}", flush=True)
+        end = asyncio.Event()
+        for sign in (signal.SIGINT, signal.SIGTERM):
+            asyncio.get_running_loop().add_signal_handler(sign, end.set)
         try:
-            await asyncio.Event().wait()
+            await end.wait()
         finally:
-            await runner.cleanup()
+            await runner.cleanup()  # ends a run that is under way, too
 
 
 async def _run(a: argparse.Namespace) -> None:
