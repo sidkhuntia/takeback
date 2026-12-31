@@ -56,9 +56,10 @@ machine in the point might or might not have heard it. Rewound, an app that had 
 and one that had would never send it, though the ledger voided it. So a cut is drawn where both sides agree: whatever
 the gateway had taken before the cut, it may have answered; what it takes during the capture, it answers only after. A
 rewound machine wakes up with connections that lead to the gateway's talk with its parent. The driver in it sees that
-from a count that virtax's kernel module keeps, and cuts them at once. An app that was waiting for an answer finds its
-connection dead, and does what every mail client does: it sends again. The gateway knows the mail (same Message-ID, receivers and content, in this timeline's own past) and does not
-take it twice.
+within milliseconds from a count that virtax's kernel module keeps, and cuts them. Finding them takes it up to a
+second. An app that was waiting for an answer finds its connection dead, and does what every mail client does: it
+sends again. The gateway knows the mail (same Message-ID, receivers and content, in this timeline's own past) and does
+not take it twice.
 
 A capture that lasts more than 15 seconds loses the barrier. Its cut can not be completed, and another is taken.
 

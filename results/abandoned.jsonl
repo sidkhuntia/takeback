@@ -1,4 +1,4 @@
-{"test": "abandoned", "at": "2026-12-31 19:29:08 UTC", "commit": "a0341ab"}
+{"test": "abandoned", "at": "2026-12-31 21:20:22 UTC", "commit": "c5b8944"}
 {"what": "the old machine sends", "half": "554 5.7.1 what this machine did was rewound, so its mail is refused", "idle": "554 5.7.1 what this machine did was rewound, so its mail is refused", "fresh": "554 5.7.1 what this machine did was rewound, so its mail is refused"}
 {"check": "every mail of the abandoned machine was refused", "passed": true}
 {"what": "its Odoo ships once more", "error": "Locator.click: Timeout 8000ms exceeded.", "mail": ""}
@@ -6,9 +6,9 @@
 {"what": "a copy of no run sends", "half": "501 5.5.2 Bad command", "idle": "501 5.5.2 Bad command", "fresh": "501 5.5.2 Bad command"}
 {"check": "none of its mails was taken", "passed": true}
 {"check": "the new machine has the address of the old one, 10.64.0.2", "passed": true}
-{"what": "the new machine at the old address sends", "half": "554 5.7.1 what this machine did was rewound, so its mail is refused", "idle": "554 5.7.1 what this machine did was rewound, so its mail is refused", "fresh": "250 2.0.0 OK: queued"}
+{"what": "the new machine at the old address sends", "half": "554 5.7.1 what this machine did was rewound, so its mail is refused", "idle": "broken: [Errno 32] Broken pipe", "fresh": "250 2.0.0 OK: queued"}
 {"check": "what the old machine had begun is not taken from the new one", "passed": true}
 {"check": "the new machine's own mail is taken", "passed": true}
 {"check": "the reviewer is shown ['same-address-fresh']", "passed": true}
 {"check": "nothing of all this was delivered", "passed": true}
-{"passed": true, "failed": [], "seconds": 37}
+{"passed": true, "failed": [], "seconds": 36}

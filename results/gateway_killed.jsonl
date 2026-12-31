@@ -1,65 +1,65 @@
-{"test": "gateway_killed", "at": "2026-12-31 19:37:18 UTC", "commit": "a0341ab"}
-{"verdict": "accept", "place": "mail-before-commit", "run": "run-b4e3fc8572425229", "shipped": true, "stands": true, "holds": 2}
-{"verdict": "reject", "place": "mail-before-commit", "run": "run-3f443af02b485937", "shipped": false, "stands": true, "holds": 2}
-{"verdict": "accept", "place": "mail-after-commit", "run": "run-b82837594904ca84", "shipped": true, "stands": true, "holds": 2}
-{"verdict": "reject", "place": "mail-after-commit", "run": "run-7d9e0d5c4160d152", "shipped": false, "stands": true, "holds": 2}
-{"verdict": "accept", "place": "cut-after-begin", "run": "run-6ae2e9e9f3120adb", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "reject", "place": "cut-after-begin", "run": "run-c95c465154442ea4", "shipped": false, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "cut-after-complete", "run": "run-e030a7480cc13303", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "reject", "place": "cut-after-complete", "run": "run-8f11e6b4181ea713", "shipped": false, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "decide-before-commit", "run": "run-9cd099f2eb8d18a9", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "reject", "place": "decide-before-commit", "run": "run-06318ede35d0d20d", "shipped": false, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "decide-after-commit", "run": "run-9f9dafb4a0457057", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "reject", "place": "decide-after-commit", "run": "run-4e1dab0659841b87", "shipped": false, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "send-before-claim", "run": "run-edacd69e59087a96", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "send-after-claim", "run": "run-7a3ca997bdfd0ae0", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "send-after-relay", "run": "run-df82ceec2dd827f9", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "send-after-record", "run": "run-2c11eba20fe10cc0", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "random", "run": "run-33a4b06b57563d1b", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "random", "run": "run-b034c162539f619f", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "reject", "place": "random", "run": "run-74b44af2ab6cc672", "shipped": false, "stands": true, "holds": 2}
-{"verdict": "reject", "place": "random", "run": "run-fb046b57d6fe017e", "shipped": false, "stands": true, "holds": 2}
-{"verdict": "reject", "place": "random", "run": "run-dab37fc403564bae", "shipped": false, "stands": true, "holds": 2}
-{"verdict": "accept", "place": "random", "run": "run-5deb6b7b0e6bb6a2", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "reject", "place": "random", "run": "run-fa1eb596dde5b845", "shipped": false, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "random", "run": "run-f425f46acb369f95", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "random", "run": "run-af93290fbfa71924", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "reject", "place": "random", "run": "run-44e9cd407b9a8aa8", "shipped": false, "stands": true, "holds": 1}
-{"verdict": "reject", "place": "random", "run": "run-5911c51c519e7d8d", "shipped": false, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "random", "run": "run-4db7b08063ce28e8", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "reject", "place": "random", "run": "run-e3c3f5843505f123", "shipped": false, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "random", "run": "run-2e16a5d0cc749d17", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "reject", "place": "random", "run": "run-f4518de50114cf3d", "shipped": false, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "random", "run": "run-52f48d0aaadd7ff1", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "reject", "place": "random", "run": "run-fc1749ba252a8639", "shipped": false, "stands": true, "holds": 1}
-{"verdict": "reject", "place": "random", "run": "run-07b51a835fa44906", "shipped": false, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "random", "run": "run-50ee60f2c7c804d7", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "reject", "place": "random", "run": "run-e0fc8161b139ab42", "shipped": false, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "random", "run": "run-175b55a1655a1566", "shipped": true, "stands": true, "holds": 2}
-{"verdict": "accept", "place": "random", "run": "run-38c5fe89189ef583", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "random", "run": "run-69ee955e891ba8a7", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "reject", "place": "random", "run": "run-866fb525844f8900", "shipped": false, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "random", "run": "run-4e3043bdf1db7fa6", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "reject", "place": "random", "run": "run-394948f9bce01dd7", "shipped": false, "stands": true, "holds": 1}
-{"verdict": "reject", "place": "random", "run": "run-65240348b2b93118", "shipped": false, "stands": true, "holds": 2}
-{"verdict": "accept", "place": "random", "run": "run-48ac178cd31d9d1e", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "random", "run": "run-ae306474b3b875e6", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "reject", "place": "random", "run": "run-a94abc01c8bd69dd", "shipped": false, "stands": true, "holds": 1}
-{"verdict": "reject", "place": "random", "run": "run-aff9bfd03a323f29", "shipped": false, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "random", "run": "run-d322339ba46d932d", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "reject", "place": "random", "run": "run-27be7c4edd604571", "shipped": false, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "random", "run": "run-63308283b42835bc", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "reject", "place": "random", "run": "run-d5cfef3d8c49c691", "shipped": false, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "random", "run": "run-4a9a21836f7e6c44", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "reject", "place": "random", "run": "run-0a28ae71be9d0d69", "shipped": false, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "random", "run": "run-25e07d15e30b85c9", "shipped": true, "stands": true, "holds": 1}
-{"verdict": "reject", "place": "random", "run": "run-69806d31f3ad15ad", "shipped": false, "stands": true, "holds": 1}
-{"verdict": "accept", "place": "random", "run": "run-df1c61dd51c442ff", "shipped": true, "stands": true, "holds": 1}
-{"check": "the storm killed the gateway 71 times", "passed": true}
+{"test": "gateway_killed", "at": "2026-12-31 21:27:33 UTC", "commit": "c5b8944"}
+{"verdict": "accept", "place": "mail-before-commit", "run": "run-fb52208160bb32f9", "shipped": true, "stands": true, "holds": 2}
+{"verdict": "reject", "place": "mail-before-commit", "run": "run-a6892675a10f90a6", "shipped": false, "stands": true, "holds": 2}
+{"verdict": "accept", "place": "mail-after-commit", "run": "run-175ef74627e79f9b", "shipped": true, "stands": true, "holds": 2}
+{"verdict": "reject", "place": "mail-after-commit", "run": "run-2341053a4ed883b3", "shipped": false, "stands": true, "holds": 2}
+{"verdict": "accept", "place": "cut-after-begin", "run": "run-68afb64c267d8121", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "cut-after-begin", "run": "run-495aadc8dbc2e921", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "cut-after-complete", "run": "run-837046d294c675ba", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "cut-after-complete", "run": "run-1e8811c41a1ee771", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "decide-before-commit", "run": "run-2dd8cbf53872d62e", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "decide-before-commit", "run": "run-507a6d38450dc11c", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "decide-after-commit", "run": "run-c6f8de5864931a8a", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "decide-after-commit", "run": "run-5b9c495500b417a7", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "send-before-claim", "run": "run-c7e06f117ccad539", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "send-after-claim", "run": "run-cc97fb5e99002214", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "send-after-relay", "run": "run-9fcedc299ff40074", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "send-after-record", "run": "run-e79b5681dcb3b90b", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "random", "run": "run-1d89f2ad330cf388", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "random", "run": "run-5d63b38387712fa2", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "random", "run": "run-d09c689f175992cf", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "random", "run": "run-2931baff9fabe30b", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "random", "run": "run-ab0a4fdb32c8fe01", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "random", "run": "run-6bf33cf12f4da6f5", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "random", "run": "run-bf49b7eef38987ba", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "random", "run": "run-6428601d700f087f", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "random", "run": "run-5e2220b9d905b998", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "random", "run": "run-522ee436b183d59f", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "random", "run": "run-d1741ee01ca39ffc", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "random", "run": "run-0ef0560738fcc38a", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "random", "run": "run-1703a23e55bd6a02", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "random", "run": "run-86be35c1d6f90c06", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "random", "run": "run-966648bf738c9609", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "random", "run": "run-dc1d678f7aaaa644", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "random", "run": "run-3901029d059918da", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "random", "run": "run-e9d291ca8e8c7453", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "random", "run": "run-507137471342d13c", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "random", "run": "run-3be1903f249cc5de", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "random", "run": "run-1985aa2b2ee6cb50", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "random", "run": "run-53ad5ece21a92253", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "random", "run": "run-120495e89b73a0be", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "random", "run": "run-a097fe68b66b0bf6", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "random", "run": "run-7e6637d209d89fb9", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "random", "run": "run-1c6e964ca4d83df5", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "random", "run": "run-7036814f2e115c68", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "random", "run": "run-685b3e0aaf644d13", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "random", "run": "run-3c183802d8c15cd6", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "random", "run": "run-f99027610cc88f45", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "random", "run": "run-7b0e0efe22612a99", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "random", "run": "run-2bbd8438583190ae", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "random", "run": "run-c59af62d9bfa0136", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "random", "run": "run-c8d9d95c9d525a75", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "random", "run": "run-8846112bcaff1f8d", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "random", "run": "run-11730b1c30c33643", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "random", "run": "run-7e3a59ed47fd87f0", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "random", "run": "run-3a446f3f8ff3f984", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "random", "run": "run-c526fdc7f3bd6e7c", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "random", "run": "run-fc210327d1e189a8", "shipped": false, "stands": true, "holds": 1}
+{"check": "the storm killed the gateway 68 times", "passed": true}
 {"check": "every run finished []", "passed": true}
 {"check": "26 rejected runs delivered nothing", "passed": true}
 {"check": "30 accepted runs delivered 1 mail each", "passed": true}
 {"check": "every decision stands", "passed": true}
 {"check": "Odoo agrees with the decisions", "passed": true}
 {"check": "the mail server received 30 in all", "passed": true}
-{"passed": true, "failed": [], "seconds": 448}
+{"passed": true, "failed": [], "seconds": 442}
