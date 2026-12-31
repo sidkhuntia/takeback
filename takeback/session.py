@@ -21,6 +21,8 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from types import ModuleType
 
+import virtax
+
 from takeback.cells import RUN, TIMELINE, Cell, CellFailed, Cells
 from takeback.changes import parse
 from takeback.gateway import Conflict, Gateway
@@ -28,6 +30,7 @@ from takeback.gateway import Conflict, Gateway
 log = logging.getLogger(__name__)
 
 KEEP = 8  # how many accepted actions can still be undone: each keeps a point
+ROOM = virtax.GiB  # what a capture may need: about 0.4 GiB for Odoo, more when an action touches much memory
 
 
 class NotNow(Exception):
@@ -146,8 +149,9 @@ class Session:
         for c in here:
             if c["state"] == "capturing":
                 await gateway.abort_cut(c["id"])
-        self._kept = [(c["id"], c["point"]) for c in book["cuts"] if c["state"] == "accepted" and c.get("point")][
-            -KEEP:
+        there = await cells.points(run)
+        self._kept = [
+            (c["id"], c["point"]) for c in book["cuts"] if c["state"] == "accepted" and c.get("point") in there
         ]
         self.origin = (
             next((c["note"]["origin"] for c in book["cuts"] if c["note"].get("origin")), None)
@@ -199,6 +203,7 @@ class Session:
         return await self._look(late=False, before=before)
 
     async def _capture(self, action: dict) -> dict:
+        await self._make_room()
         lsn = (await self.cell.ask("mark"))["lsn"]
         note = {"action": action, "lsn": lsn, "origin": self.origin, "url": self.page.get("url", "")}
         for attempt in range(3):
@@ -214,6 +219,22 @@ class Session:
                 log.warning("capture %d of %s was cut short", attempt + 1, self.run)
                 self._later(self.cells.forget(point))
         raise CellFailed("three captures in a row were cut short")
+
+    async def _make_room(self, patience: float = 60) -> None:
+        """Gives up the oldest undo first when the storage gets full. A machine that finds it full stands still in
+        the middle of something, so it is better not to begin."""
+        end = time.monotonic() + patience
+        while (room := await self.cells.room()) < ROOM:
+            if self._kept:
+                _, point = self._kept.pop(0)
+                await self.cells.forget(point)
+            elif time.monotonic() > end:
+                raise CellFailed(
+                    f"the cluster's storage has {max(room, 0) / virtax.GiB:.1f} GiB left for running machines, and a "
+                    f"capture may need {ROOM // virtax.GiB}: remove points or machines, or make the pool larger"
+                )
+            else:
+                await asyncio.sleep(0.5)  # others may be tidying up
 
     async def _look(self, *, late: bool, before: dict) -> Hold | None:
         """What was committed and mailed since the open cut."""

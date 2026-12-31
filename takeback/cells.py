@@ -133,6 +133,13 @@ class Cells:
         await cell.ready(180)
         return cell
 
+    async def room(self) -> int:
+        """How many bytes the cluster's storage has left for machines that run. virtax keeps a part for new disks
+        (worker/bin/src/state.rs, `kept`), and when the rest is used up, a machine that writes just stands still."""
+        all_of = await self.client.cluster.totals()
+        kept = min(max(all_of.pool // 20, 64 * virtax.GiB), all_of.pool // 4)
+        return all_of.pool - all_of.pool_used - kept
+
     async def capture(self, cell: Cell, name: str, labels: dict[str, str]) -> str:
         point = await self.client.machine.capture(cell.id, name=name, labels=labels, wait=True)
         if point.failed:
@@ -157,6 +164,9 @@ class Cells:
         await cell.ready()
         await cell.ask("cut-connections")
         return cell
+
+    async def points(self, run: str) -> set[str]:
+        return {p.id for p in await self.client.point.list(labels={RUN: run}) if p.ready}
 
     async def of(self, run: str) -> list[virtax.Placed]:
         return await self.client.machine.list(labels={RUN: run})

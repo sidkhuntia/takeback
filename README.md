@@ -88,8 +88,9 @@ Three of these tests did not pass the first time. Why, and what changed, is in
 
 ## Run it
 
-You need a [virtax cluster](https://docs.virtax.dev/setup/install); one server is enough, with 8 GiB of memory free
-and 40 GiB of disk (virtax keeps 20 GiB of it free, and the Odoo image takes 7). Run this on the server that is its worker. You also need Docker, [uv](https://docs.astral.sh/uv/),
+You need a [virtax cluster](https://docs.virtax.dev/setup/install); one server is enough, with 8 GiB of memory
+free and a storage pool of 40 GiB. (virtax keeps a quarter of a small pool for new disks, the Odoo image takes 5 GiB,
+and an agent at work takes up to 6. When room runs out, Take-back gives up the oldest undo first, and then says so.) Run this on the server that is its worker. You also need Docker, [uv](https://docs.astral.sh/uv/),
 Go, [just](https://just.systems), and either the `claude` command line, signed in, or `ANTHROPIC_API_KEY`.
 
 ```sh
