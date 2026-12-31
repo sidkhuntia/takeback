@@ -36,5 +36,5 @@ def test_the_oldest_undo_goes_first():
 
 
 def test_it_says_that_there_is_no_room():
-    with pytest.raises(CellFailed, match="storage has 0.0 GiB left"):
+    with pytest.raises(CellFailed, match=r"storage has 0\.0 GiB left"):
         asyncio.run(session(Full(-3), [("c1", "p1")])._make_room(patience=0))

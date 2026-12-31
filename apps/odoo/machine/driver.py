@@ -81,8 +81,13 @@ class Browser:
             self.page.wait_for_timeout(40)
             now = time.monotonic()
             self.waiting = {r: t for r, t in self.waiting.items() if now - t < 8}
-            if not self.waiting and now - self.last > quiet and not self.page.evaluate(busy):
-                return
+            if self.waiting or now - self.last <= quiet:
+                continue
+            try:
+                if not self.page.evaluate(busy):
+                    return
+            except BrowserError:  # the page went on to another one while it was asked
+                self.last = now
 
     def look(self, shot):
         seen = {
@@ -172,7 +177,43 @@ def cut_connections():
     return cut
 
 
-def handle(browser, q):
+class Wakes:
+    """Cuts the connections once each time the machine wakes up as a copy started from a point.
+
+    virtax's kernel module counts those times in a file. Watching it is quicker than waiting for the engine to reach
+    this machine, so an app in the middle of handing over a mail hears at once that nobody is at the other end. When
+    the engine asks for the same thing later, the app may already be sending again, and that connection is a good one."""
+
+    COUNT = "/sys/kernel/virtax/restored"
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.seen = self.count()
+        threading.Thread(target=self.watch, daemon=True).start()
+
+    def count(self):
+        try:
+            with open(self.COUNT) as f:
+                return f.read()
+        except OSError:
+            return None  # a virtax without the file: the engine's request is all there is
+
+    def watch(self):
+        while self.seen is not None:
+            time.sleep(0.02)
+            if self.count() != self.seen:
+                self.cut()
+
+    def cut(self):
+        with self.lock:
+            count = self.count()
+            if count is not None and count == self.seen:
+                return 0
+            self.seen = count
+            return cut_connections()
+
+
+def handle(browser, wakes, q):
     do = q["do"]
     if do == "hello":
         return {}
@@ -193,7 +234,7 @@ def handle(browser, q):
     if do == "sql":
         return {"out": sql(q["q"])}
     if do == "cut-connections":
-        return {"cut": cut_connections()}
+        return {"cut": wakes.cut()}
     raise ValueError(do)
 
 
@@ -220,6 +261,7 @@ def main():
         except OSError:
             time.sleep(0.05)
     requests = queue.Queue()
+    wakes = Wakes()
     with sync_playwright() as playwright:
         browser = Browser(playwright)
         threading.Thread(target=serve, args=(requests,), daemon=True).start()
@@ -227,7 +269,7 @@ def main():
             lines, line = requests.get()  # the browser belongs to one thread, so one request at a time
             began = time.monotonic()
             try:
-                answer = handle(browser, json.loads(line))
+                answer = handle(browser, wakes, json.loads(line))
             except Exception as e:
                 traceback.print_exc()
                 answer = {"fail": repr(e)[:400]}

@@ -1,0 +1,22 @@
+{"test": "mid_send", "at": "2026-12-31 20:47:34 UTC", "commit": "f67d886"}
+{"how": "half", "run": "run-46bd2310a3cdeb15", "heard_after_s": 1.02, "shown": ["half-0"], "shown_again": ["half-0"], "mail": ["void", "sent"]}
+{"how": "half", "run": "run-c5b7b1191152ffc7", "heard_after_s": 1.79, "shown": ["half-1"], "shown_again": ["half-1"], "mail": ["void", "sent"]}
+{"how": "half", "run": "run-2ae6db342246e81b", "heard_after_s": 1.85, "shown": ["half-3"], "shown_again": ["half-3"], "mail": ["void", "sent"]}
+{"how": "half", "run": "run-4357ab16359d676b", "heard_after_s": 1.53, "shown": ["half-2"], "shown_again": ["half-2"], "mail": ["void", "sent"]}
+{"how": "half", "run": "run-7d6ad2ea8f8e379b", "heard_after_s": 1.56, "shown": ["half-4"], "shown_again": ["half-4"], "mail": ["void", "sent"]}
+{"how": "unanswered", "run": "run-e5203ca455828cff", "heard_after_s": 1.41, "shown": ["unanswered-0"], "shown_again": ["unanswered-0"], "mail": ["void", "sent"]}
+{"how": "unanswered", "run": "run-6011846ac0b719be", "heard_after_s": 0.87, "shown": ["unanswered-1"], "shown_again": ["unanswered-1"], "mail": ["void", "sent"]}
+{"how": "unanswered", "run": "run-e15717aa0f331244", "heard_after_s": 1.41, "shown": ["unanswered-4"], "shown_again": ["unanswered-4"], "mail": ["void", "sent"]}
+{"how": "unanswered", "run": "run-1e013faca949aafe", "heard_after_s": 1.69, "shown": ["unanswered-3"], "shown_again": ["unanswered-3"], "mail": ["void", "sent"]}
+{"how": "unanswered", "run": "run-6f10c517ae021d21", "heard_after_s": 2.32, "shown": ["unanswered-2"], "shown_again": ["unanswered-2"], "mail": ["void", "sent"]}
+{"how": "unread", "run": "run-a4b8d2beb698583a", "heard_after_s": null, "shown": ["unread-0"], "shown_again": ["unread-0"], "mail": ["sent"]}
+{"how": "unread", "run": "run-b7ef267448ce7b77", "heard_after_s": null, "shown": ["unread-1"], "shown_again": ["unread-1"], "mail": ["sent"]}
+{"how": "unread", "run": "run-093d1f772bb49159", "heard_after_s": null, "shown": ["unread-2"], "shown_again": ["unread-2"], "mail": ["sent"]}
+{"how": "unread", "run": "run-c58780f7faf95885", "heard_after_s": null, "shown": ["unread-4"], "shown_again": ["unread-4"], "mail": ["sent"]}
+{"how": "unread", "run": "run-3aa54201fb00b0b1", "heard_after_s": null, "shown": ["unread-3"], "shown_again": ["unread-3"], "mail": ["sent"]}
+{"check": "every run finished []", "passed": true}
+{"check": "the app hears within 2 s that its connection is gone", "passed": false}
+{"check": "the reviewer is shown the mail once", "passed": true}
+{"check": "exactly 1 mail of each run was delivered", "passed": true}
+{"check": "the mail server received 15 in all", "passed": true}
+{"passed": false, "failed": ["the app hears within 2 s that its connection is gone"], "seconds": 39}
