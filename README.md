@@ -5,16 +5,13 @@ the app, its database, the browser, the half-filled form. When an action stores 
 held until somebody says that it may stand. If they say no, the machine goes back to the moment before, and the email
 never leaves.
 
-<!-- screenshot -->
-
 Built on [virtax](https://github.com/virtax/virtax) for the virtax hackathon, from 31 December 2026 to 2 January 2027.
 
 ## Why
 
 Give an agent the job "mark this delivery as done, and the customer must not get an email", and it will press
 *Validate*. Odoo marks the delivery as done, and emails the customer. The agent did what it was told to and could not
-know. In our trials a plain agent made mistakes of this kind again and again, each time through something the app does
-on its own.
+know.
 
 Asking before each click does not help much, because nobody knows yet what the click will do. Restoring a database
 backup does not help either: the app's memory and the open page are not in it, and the email is gone.
@@ -48,7 +45,8 @@ and what happens when each part dies.
 
 ## What we measured
 
-RESULTS
+The marks were written down before any test ran: [results/PASSMARKS.md](results/PASSMARKS.md). The counted runs are
+under way, and their results will be in this place and in [results/](results).
 
 ## Limits
 
@@ -68,7 +66,7 @@ RESULTS
 ## Run it
 
 You need a [virtax cluster](https://docs.virtax.dev/setup/install); one server is enough, with 8 GiB of memory free
-and 25 GiB of disk. Run this on the server that is its worker. You also need Docker, [uv](https://docs.astral.sh/uv/),
+and 40 GiB of disk (virtax keeps 20 GiB of it free, and the Odoo image takes 7). Run this on the server that is its worker. You also need Docker, [uv](https://docs.astral.sh/uv/),
 Go, [just](https://just.systems), and either the `claude` command line, signed in, or `ANTHROPIC_API_KEY`.
 
 ```sh
@@ -102,8 +100,7 @@ when an email is waiting. `uv run takeback run "TASK"` does a task in the termin
 own holds. To send for real, name your provider in `--relay`; its user goes into the `relay` part of the config as
 `user`, with `starttls = true`, and its password into the variable `RELAY_PASSWORD`.
 
-To build the images yourself, see `just images`. To watch a recorded run with no cluster at all, open
-[docs/demo/index.html](docs/demo/index.html) from a clone.
+To build the images yourself, see `just images`.
 
 ## What is in here
 
@@ -122,7 +119,7 @@ To put another app in, write a folder like `apps/odoo`: an image with the app, i
 
 ## What is new here
 
-All of it was written for the hackathon; there is no earlier project under it. What we have not seen elsewhere:
+All of it was written for the hackathon; there is no earlier project under it. The parts we think are new:
 
 - undo for a whole app under an agent, by capturing the running machine and not by replaying or compensating
 - a mail server that belongs to a branch of time: it knows which fork is calling, before that fork has run an
