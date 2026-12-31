@@ -8,7 +8,10 @@ why each connection has a reader of its own. A fork wakes up holding a connectio
 """
 
 import base64
+import ctypes
+import glob
 import json
+import os
 import queue
 import re
 import socket
@@ -23,6 +26,8 @@ from playwright.sync_api import sync_playwright
 
 ODOO = "http://127.0.0.1:8069"
 SIZE = {"width": 1360, "height": 850}
+LIBC = ctypes.CDLL(None, use_errno=True)
+PIDFD_GETFD = 438  # the same number on x86-64 and arm64
 
 
 def run(*command):
@@ -133,11 +138,38 @@ def changes(since):
 
 
 def cut_connections():
-    """Ends every connection that leaves the machine. After a fork the other end belongs to the machine this one was
-    copied from, and whoever waits on it here would wait until a timeout."""
-    return run(
-        "ss", "-K", "state", "connected", "not", "dst", "127.0.0.0/8", "and", "not", "dst", "[::1]"
-    ).stdout.count("\n")
+    """Ends every TCP connection that leaves the machine, and says how many there were.
+
+    After a fork the other end belongs to the machine this one was copied from, so whoever waits for an answer here
+    would wait until a timeout. virtax's kernel can not destroy a socket from outside (it has no INET_DIAG), so this
+    borrows each socket from the process that has it and shuts it down. The process reads the end of its connection at
+    once, which is something every program is ready for."""
+    leaving = set()
+    for table, loopback in (("/proc/net/tcp", "0100007F"), ("/proc/net/tcp6", "00000000000000000000000001000000")):
+        with open(table) as lines:
+            for line in list(lines)[1:]:
+                _, _, remote, state, *rest = line.split()
+                to = remote.split(":")[0]
+                if state != "0A" and to != loopback and not to.endswith("FFFF00000100007F") and set(to) != {"0"}:
+                    leaving.add(f"socket:[{rest[5]}]")
+    cut = 0
+    for link in glob.glob("/proc/[0-9]*/fd/*") if leaving else []:
+        try:
+            if os.readlink(link) not in leaving:
+                continue
+            _, _, pid, _, number = link.split("/")
+            process = os.pidfd_open(int(pid))
+            try:
+                borrowed = LIBC.syscall(PIDFD_GETFD, process, int(number), 0)
+                if borrowed >= 0:
+                    with socket.socket(fileno=borrowed) as s:
+                        s.shutdown(socket.SHUT_RDWR)
+                        cut += 1
+            finally:
+                os.close(process)
+        except OSError:
+            continue  # the process or the socket is gone, which is as good
+    return cut
 
 
 def handle(browser, q):

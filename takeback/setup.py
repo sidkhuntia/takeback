@@ -20,6 +20,7 @@ from takeback.gateway import Gateway
 ADDRESS = "10.64.255.25"  # where every machine finds the gateway; virtax gives this address to no machine
 STORE = "takeback"
 SECRET = "gateway-key"
+IMAGE = "takeback-image"  # marks the disks made of images
 
 STANZA = """\
 [[cluster.host_services]]
@@ -91,27 +92,30 @@ def template_name(name: str) -> str:
     return f"takeback-{name}"
 
 
-async def make_template(tb: Takeback, name: str, image: str, say=print) -> str:
-    """Boots the app once and keeps it as a point, signed in and warm, for every run to start from."""
-    credentials = None
-    registry = image.split("/")[0]
-    for c in await tb.client.registry_credential.list():
-        if c.registry == registry:
-            credentials = c
-    say(f"making a disk of {image}")
-    unfinished = [d for d in await tb.client.disk.list(name=template_name(name)) if not d.failed]
-    disk = (
-        unfinished[0]
-        if unfinished
-        else await tb.client.disk.from_image(image, name=template_name(name), credentials=credentials)
-    )
+async def _image_disk(tb: Takeback, image: str, say) -> str:
+    """A disk of the cluster with the image's files. It is made once: a large image takes minutes."""
+    found = [d for d in await tb.client.disk.list(labels={IMAGE: "yes"}) if d.name == image and not d.failed]
+    if found:
+        disk = found[0]
+    else:
+        say(f"making a disk of {image}, which takes minutes the first time")
+        credentials = next(
+            (c for c in await tb.client.registry_credential.list() if c.registry == image.split("/")[0]), None
+        )
+        disk = await tb.client.disk.from_image(image, name=image, labels={IMAGE: "yes"}, credentials=credentials)
     while not (disk.ready or disk.failed):
         await asyncio.sleep(1)
         disk = await tb.client.disk.get(disk.id)
     if disk.failed:
         raise RuntimeError(f"the image could not be made into a disk: {disk.failed}")
+    return disk.id
+
+
+async def make_template(tb: Takeback, name: str, image: str, say=print) -> str:
+    """Boots the app once and keeps it as a point, signed in and warm, for every run to start from."""
+    disk = await _image_disk(tb, image, say)
     say("booting it")
-    cell = await tb.cells.boot(Image(name, disk.id))
+    cell = await tb.cells.boot(Image(name, disk, Path(app(name).__file__).with_name("machine")))
     try:
         await app(name).warm(cell)
         say("capturing it")
@@ -121,7 +125,6 @@ async def make_template(tb: Takeback, name: str, image: str, say=print) -> str:
             await tb.cells.forget(p.id)
     finally:
         await tb.cells.remove(cell.id)
-    await tb.client.disk.remove(disk.id)
     return point
 
 

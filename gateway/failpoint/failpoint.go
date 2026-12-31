@@ -27,6 +27,12 @@ func Arm(name string, nth int) {
 	armed[name] = max(nth, 1)
 }
 
+// Now kills the process where it stands.
+func Now() {
+	_ = syscall.Kill(syscall.Getpid(), syscall.SIGKILL)
+	select {} // SIGKILL is on its way
+}
+
 // Here is one such place.
 func Here(name string) {
 	mu.Lock()
@@ -39,6 +45,5 @@ func Here(name string) {
 		armed[name] = n
 		return
 	}
-	_ = syscall.Kill(syscall.Getpid(), syscall.SIGKILL)
-	select {} // SIGKILL is on its way
+	Now()
 }

@@ -9,6 +9,7 @@ import json
 import logging
 import time
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import virtax
 
@@ -31,6 +32,7 @@ class Image:
 
     name: str
     disk: str
+    files: Path  # put into the machine's /takeback before it starts; boot.sh is what it runs
     cpus: int = 2
     memory: int = 3 * virtax.GiB
 
@@ -116,12 +118,17 @@ class Cells:
             virtax.FromOci(disk=disk),
             cpus=image.cpus,
             memory=image.memory,
+            command=["bash"],
+            args=["-c", "until [ -e /takeback/go ]; do sleep 0.05; done; exec bash /takeback/boot.sh"],
             env={"TAKEBACK_GATEWAY": self.gateway},
             devices=await self._devices(),
             name=f"takeback-{image.name}",
             labels={APP: image.name},
             wait=True,
         )
+        for file in sorted(image.files.iterdir()):
+            await self.client.fs.write(arrived.machine.id, f"/takeback/{file.name}", file.read_bytes())
+        await self.client.fs.write(arrived.machine.id, "/takeback/go", b"")
         cell = Cell(arrived.machine.id, self.client, arrived.machine.on)
         await cell.ready(180)
         return cell
@@ -137,7 +144,7 @@ class Cells:
         instruction, so the gateway never sees a machine it can not place."""
         held = await self.client.point.get(point)
         boot = next(d.disk for d in held.disks if d.name == "boot")
-        disk = await self.client.disk.copy(boot, wait=True)
+        disk = await self.client.disk.copy(boot, labels={RUN: run}, wait=True)
         arrived = await self.client.machine.create(
             virtax.FromPoint(point=point, disk=disk.id),
             devices=await self._devices(),
@@ -165,7 +172,10 @@ class Cells:
             await self.client.point.remove(point)
 
     async def clean(self, run: str) -> None:
-        """Removes every machine and every point of a run."""
+        """Removes every machine, point and disk of a run."""
         await asyncio.gather(*(self.remove(m.id) for m in await self.of(run)))
         points = await self.client.point.list(labels={RUN: run})
         await asyncio.gather(*(self.forget(p.id) for p in points))
+        for disk in await self.client.disk.list(labels={RUN: run}, unused=True):  # copied for a machine never made
+            with contextlib.suppress(virtax.Missing, virtax.Conflict):
+                await self.client.disk.remove(disk.id)

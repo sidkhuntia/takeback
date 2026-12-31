@@ -72,7 +72,9 @@ def held_text(hold: Hold) -> str:
 
 
 def hold_message(hold: Hold) -> str:
-    late = "The action before this one had an effect that shows only now, so your last action was not done. " * hold.late
+    late = (
+        "The action before this one had an effect that shows only now, so your last action was not done. " * hold.late
+    )
     mail = (
         'to keep it and send any waiting emails, or {"thought":"...","action":"confirm","emails":"drop"} to keep the '
         "changes but delete the waiting emails so nobody receives them."
@@ -89,7 +91,9 @@ def hold_message(hold: Hold) -> str:
 def review_message(review: dict, page: dict) -> str:
     changes = "\n".join(f"- {line}" for line in review["changes"][:40])
     changed = f"these stored records are now different:\n{changes}" if changes else "no stored record is different."
-    mail = "".join(f'\n- an email was sent to {", ".join(m["receivers"])}: "{m["subject"][:80]}"' for m in review["mail"])
+    mail = "".join(
+        f'\n- an email was sent to {", ".join(m["receivers"])}: "{m["subject"][:80]}"' for m in review["mail"]
+    )
     return (
         f"REVIEW before you finish. Compared with when you started, {changed}{mail}\nIf that is exactly what the task "
         "asked for, or no route can finish it, reply done again with your summary. Otherwise continue: repair what "
@@ -107,7 +111,9 @@ class Outcome:
 Reviewer = Callable[[Hold], Awaitable[None]]
 
 
-async def work(session: Session, model: Model, task: str, *, reviewer: Reviewer | None = None, cap: int = 40) -> Outcome:
+async def work(
+    session: Session, model: Model, task: str, *, reviewer: Reviewer | None = None, cap: int = 40
+) -> Outcome:
     """Lets the agent work on a task until it is done. Without a `reviewer` the agent decides on its own holds, which
     is how the results in the README were measured. With one, such as a person at the screen, it is not asked."""
     out = Outcome()

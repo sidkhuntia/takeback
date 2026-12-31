@@ -40,6 +40,8 @@ func run() error {
 	listen := flag.String("listen", "", "the address machines reach this service at")
 	file := flag.String("config", "", "the service's config, as JSON")
 	worker := flag.String("worker", "", "the socket the worker answers on")
+	mailPort := flag.String("mail-port", "25", "where to take mail")
+	apiPort := flag.String("api-port", "8025", "where to be decided through")
 	flag.Parse()
 
 	var c config
@@ -67,8 +69,8 @@ func run() error {
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, syscall.SIGINT)
 	defer stop()
 
-	mail := smtpd.New(net.JoinHostPort(*listen, "25"), &smtpd.Backend{Worker: w, Ledger: l})
-	api := &http.Server{Addr: net.JoinHostPort(*listen, "8025"), Handler: (&control.API{Ledger: l, Worker: w, Key: key, Failpoints: c.Failpoints}).Handler()}
+	mail := smtpd.New(net.JoinHostPort(*listen, *mailPort), &smtpd.Backend{Worker: w, Ledger: l})
+	api := &http.Server{Addr: net.JoinHostPort(*listen, *apiPort), Handler: (&control.API{Ledger: l, Worker: w, Key: key, Failpoints: c.Failpoints}).Handler()}
 	ended := make(chan error, 3)
 	go func() { ended <- fmt.Errorf("mail: %w", mail.ListenAndServe()) }()
 	go func() { ended <- fmt.Errorf("control: %w", api.ListenAndServe()) }()

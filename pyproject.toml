@@ -28,6 +28,7 @@ line-length = 120
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501"]  # the formatter wraps what can be wrapped; the rest is text
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

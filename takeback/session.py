@@ -88,27 +88,32 @@ class Session:
         return self
 
     @classmethod
-    async def recover(cls, cells: Cells, gateway: Gateway, app: ModuleType, run: str, **more: object) -> Session:
-        """Takes up a run whose session is gone, from what the ledger and the cluster say."""
+    async def recover(
+        cls, cells: Cells, gateway: Gateway, app: ModuleType, run: str, template: str | None = None, **more: object
+    ) -> Session:
+        """Takes up a run whose session is gone, from what the ledger and the cluster say. `template` is needed only
+        when it went before the run's first machine was made."""
         book = await gateway.read(run)
         live = next((t for t in book["timelines"] if t["id"] == book["live"]), None)
         if live is None:
             raise NotNow("this run has ended")
         cuts = {c["id"]: c for c in book["cuts"]}
         parent = cuts.get(live.get("parent", ""))
-        machines = await cells.of(run)
-        mine = [m for m in machines if m.labels.get(TIMELINE) == live["id"] and m.phase == "running"]
+        mine = [m for m in await cells.of(run) if m.labels.get(TIMELINE) == live["id"] and m.wanted == "running"]
         if mine:
             cell = Cell(mine[0].id, cells.client, mine[0].on)
             await cell.ready()
+            await cell.ask("cut-connections")
         elif parent:  # it was decided to go back, and nobody got to do it
             cell = await cells.start(parent["point"], run, live["id"])
+        elif template and not cuts:
+            cell = await cells.start(template, run, live["id"])
         else:
             raise CellFailed("the first machine of this run is gone, and there is no point to start it from")
         self = cls(cells, gateway, app, run, cell, live["id"], "", **more)  # type: ignore[arg-type]
-        for m in machines:
+        for m in await cells.of(run):  # those of abandoned timelines, and one that was asked for in the last moment
             if m.id != cell.id:
-                self._later(cells.remove(m.id))
+                await cells.remove(m.id)
         here = [c for c in book["cuts"] if c["timeline"] == live["id"]]
         for c in here:
             if c["state"] == "capturing":

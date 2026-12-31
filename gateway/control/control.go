@@ -98,6 +98,9 @@ func (a *API) Handler() http.Handler {
 			if err := read(r, &q); err != nil {
 				return nil, err
 			}
+			if q.Name == "now" {
+				failpoint.Now()
+			}
 			failpoint.Arm(q.Name, q.Nth)
 			return nil, nil
 		})
