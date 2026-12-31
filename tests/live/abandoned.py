@@ -7,7 +7,7 @@ import virtax
 from takeback.cells import RUN, TIMELINE, Cell
 from takeback.session import Session
 from takeback.setup import app, connect, template
-from tests.live.common import Results, delivered, heard, open_delivery, ref, sender, sh, ship
+from tests.live.common import Results, alone, delivered, heard, open_delivery, ref, sender, sh, ship
 
 
 def address(placed: virtax.Placed) -> str:
@@ -120,6 +120,7 @@ async def same_address(tb, start: str, results: Results) -> None:
 async def main() -> None:
     results = Results("abandoned")
     async with connect() as tb:
+        await alone(tb)
         start = await template(tb, "odoo")
         before = len(await delivered())
         for test in (left_running, of_no_run, same_address):

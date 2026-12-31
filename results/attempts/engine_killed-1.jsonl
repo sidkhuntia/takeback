@@ -1,0 +1,137 @@
+{"test": "engine_killed", "at": "2026-12-31 18:55:51 UTC", "commit": "063b742"}
+{"steps": {"accept": 60, "reject": 70}}
+{"verdict": "accept", "step": 1, "died": "before begin", "run": "", "remains": 0}
+{"verdict": "accept", "step": 3, "died": "before start", "run": "run-247d857f5f827595", "trouble": "takeback.cells.CellFailed: mch_fb00ca9beac60d291303 did not answer 'act': TimeoutError()", "remains": 3}
+{"verdict": "accept", "step": 7, "died": "after ask", "run": "run-c8a5e1f57c0312e8", "trouble": "takeback.cells.CellFailed: mch_53c786572911441cbbe7 did not answer 'act': TimeoutError()", "remains": 3}
+{"verdict": "accept", "step": 8, "died": "", "run": "run-cba50c26c672cef9", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 9, "died": "", "run": "run-7bd627db876b9ece", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 10, "died": "", "run": "run-a79b52d55384332e", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 11, "died": "", "run": "run-95be58f0ab6efafa", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 12, "died": "", "run": "run-be5ffe77314cd0fe", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 13, "died": "", "run": "run-e3a4f9701f427607", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 14, "died": "", "run": "run-5200d2cddd06008c", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 15, "died": "", "run": "run-05ce057dd7f040cf", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 17, "died": "", "run": "run-3e727acd864e790e", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 16, "died": "", "run": "run-770358a82fc1a140", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 18, "died": "", "run": "run-7a45680a0826bb10", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 19, "died": "", "run": "run-a6df5ec47ccf713f", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 20, "died": "", "run": "run-57bbc3a1767e0f28", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 21, "died": "", "run": "run-b8f2480535454f67", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 22, "died": "", "run": "run-dd4551c1ffe37713", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 23, "died": "", "run": "run-0f3b9bf9568a38a9", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 24, "died": "", "run": "run-eb2151921fd50e91", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 25, "died": "", "run": "run-5d8d2941d12f302a", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 26, "died": "", "run": "run-e46e15b3c7804ba8", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 27, "died": "", "run": "run-49405640f954741d", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 28, "died": "", "run": "run-a6b26efff16b3e9d", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 29, "died": "", "run": "run-9467aea57368e71a", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 30, "died": "", "run": "run-56d04b7e096c9417", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 31, "died": "", "run": "run-f30537bdda609bef", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 32, "died": "", "run": "run-d105021ee06f9fae", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 33, "died": "", "run": "run-a034f7cc6f9064df", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 34, "died": "", "run": "run-9b1378a79d3d3f32", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 35, "died": "", "run": "run-a382f0bde05fa9a0", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 36, "died": "", "run": "run-d79944b58b97446c", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 37, "died": "", "run": "run-de58894fea0b784e", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 38, "died": "", "run": "run-3cc7a7209a701cf0", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 39, "died": "", "run": "run-ebd8c06cc97f4fed", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 40, "died": "", "run": "run-93d33525e2588fd5", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 41, "died": "", "run": "run-f028d4f2dc8b6167", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 42, "died": "", "run": "run-7e6b60d6f3c65d5c", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 43, "died": "", "run": "run-a319bc5a87223434", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 44, "died": "", "run": "run-43b0eada360d241f", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 45, "died": "", "run": "run-61d9c276430177ae", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 46, "died": "", "run": "run-7f632ccef8472790", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 47, "died": "", "run": "run-760974a51b52561d", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 48, "died": "", "run": "run-0c2bdad8ef06fcf6", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 49, "died": "", "run": "run-375eaa10da3fe140", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 50, "died": "", "run": "run-fbcaf99731b41bbd", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 51, "died": "", "run": "run-718c7505b2d5730f", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 52, "died": "", "run": "run-f7901e18941e26e5", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 53, "died": "", "run": "run-cc3b22b0b892f6c0", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 54, "died": "", "run": "run-ec80a2ebf1192dd0", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 55, "died": "", "run": "run-3f12385160f86f4a", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 56, "died": "", "run": "run-07291bcac0172997", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 57, "died": "", "run": "run-cf783a4d7580804b", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 58, "died": "", "run": "run-6b0b7ba326f7ccb7", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 59, "died": "", "run": "run-fea3b9ffe3df58da", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 1, "died": "before begin", "run": "", "remains": 0}
+{"verdict": "accept", "step": 60, "died": "", "run": "run-10e858968218abde", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 3, "died": "before start", "run": "run-fa413827acf6d7dd", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 2, "died": "after begin", "run": "run-a4a4c197f42f0c76", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 5, "died": "", "run": "run-0aa4f83243e95d62", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 4, "died": "after start", "run": "run-30b9384ff42f2dd0", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 2}
+{"verdict": "reject", "step": 6, "died": "", "run": "run-e20b4c921ffe9c4b", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 7, "died": "", "run": "run-7f04a9dea7888a07", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 8, "died": "", "run": "run-f3b5dc2a60be9b58", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 9, "died": "", "run": "run-b67cc642f6ee6891", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 10, "died": "", "run": "run-6101012602ceabe3", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 11, "died": "", "run": "run-a9f0b80dd2b585d9", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 12, "died": "", "run": "run-3bf8573655c3ab3b", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 13, "died": "", "run": "run-cc5e2f31c506ada1", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 14, "died": "", "run": "run-91dc31ede0864992", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 15, "died": "", "run": "run-37384fa3e4445998", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 16, "died": "", "run": "run-cf4fb9e388522046", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 17, "died": "", "run": "run-1e63c43e85b7c384", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 18, "died": "", "run": "run-4ad2796b39db6954", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 20, "died": "", "run": "run-9663bd6e3e9bbbda", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 19, "died": "", "run": "run-033c38be7a6cf780", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 21, "died": "", "run": "run-9c091f07f56c0535", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 22, "died": "", "run": "run-316327b1c0c4e6a2", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 23, "died": "", "run": "run-23c8f106a629e18e", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 24, "died": "", "run": "run-309adbdebb651674", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 25, "died": "", "run": "run-9a04e1dc7b73f792", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 26, "died": "", "run": "run-0f1d0b2e7dade475", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 27, "died": "", "run": "run-fa248259cfd27618", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 28, "died": "", "run": "run-2223446d0ebc0eea", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 29, "died": "", "run": "run-f90195ba2b472aa1", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 30, "died": "", "run": "run-995b2208ae0f23f0", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 31, "died": "", "run": "run-1531b4a9368c9d99", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 32, "died": "", "run": "run-d03f984f5963e26c", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 33, "died": "", "run": "run-a59c9ba2211d1973", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 34, "died": "", "run": "run-b1cc75cc42beeab6", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 35, "died": "", "run": "run-3de519341db89f8e", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 36, "died": "", "run": "run-d34bf5efc5917e2e", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 37, "died": "", "run": "run-0b4e9d12c59688c7", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 38, "died": "", "run": "run-17192ec4c42f4299", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 39, "died": "", "run": "run-db4a1ddec48bbcd5", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 40, "died": "", "run": "run-03aaf1b84a3e9e4c", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 41, "died": "", "run": "run-5f31139048661668", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 42, "died": "", "run": "run-e391ca5fb40df8e9", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 43, "died": "", "run": "run-c68c870483ce25bb", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 44, "died": "", "run": "run-6844a74f3914ec05", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 45, "died": "", "run": "run-5ee467e894436b18", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 46, "died": "", "run": "run-4f1757ea2301421b", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 47, "died": "", "run": "run-84a2b1c463cf0a7c", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 48, "died": "", "run": "run-ac5b6b2cf971881c", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 49, "died": "", "run": "run-cab68c3e7035e791", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 50, "died": "", "run": "run-a0991e2503d7d5d1", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 51, "died": "", "run": "run-429a77bbce1c37b7", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 52, "died": "", "run": "run-a84fcef39a9143ec", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 53, "died": "", "run": "run-53d8a851ecf9bd16", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 54, "died": "", "run": "run-845807c700b84573", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 55, "died": "", "run": "run-eb907898d924213e", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 56, "died": "", "run": "run-d18a36b5a493a934", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 57, "died": "", "run": "run-dd62a77c138b60eb", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 58, "died": "", "run": "run-8bbc1d657e69737b", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 59, "died": "", "run": "run-2ac2d07eee4b431f", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 60, "died": "", "run": "run-2d4e767291eae592", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 61, "died": "", "run": "run-4a9cf51487e629c8", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 62, "died": "", "run": "run-8cb04ba85a165b09", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 63, "died": "", "run": "run-057cece1736d29c8", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 64, "died": "", "run": "run-17d7c972f336104a", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 65, "died": "", "run": "run-556fd8da7d35fcd7", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 66, "died": "", "run": "run-780ad199ab86f279", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 67, "died": "", "run": "run-314f5ef8342b4651", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 68, "died": "", "run": "run-031595fa5c6eb70a", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 69, "died": "", "run": "run-f28ca2eafd55a92b", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "reject", "step": 70, "died": "", "run": "run-b8381b85f644c0e6", "trouble": "virtax._failures.Exhausted: no worker has room for the machine", "remains": 1}
+{"verdict": "accept", "step": 4, "died": "before ask", "run": "run-0eb2f3287ca79e36", "trouble": "takeback.cells.CellFailed: mch_bb811f3eff82169d797b did not answer 'changes': TimeoutError()", "remains": 3}
+{"verdict": "accept", "step": 5, "died": "after ask", "run": "run-7ef3e7a84f0257b8", "trouble": "takeback.cells.CellFailed: mch_e4c3ac6300b867a20322 did not answer 'changes': TimeoutError()", "remains": 3}
+{"verdict": "accept", "step": 6, "died": "before ask", "run": "run-dfaa4b1fdce0db80", "trouble": "takeback.cells.CellFailed: mch_166dbc54d4cb66216bf0 did not answer 'changes': TimeoutError()", "remains": 3}
+{"verdict": "accept", "step": 2, "died": "after begin", "run": "run-d4c9f3c657ce3aa9", "trouble": "takeback.cells.CellFailed: mch_1d930fa967efe67e9262 did not answer 'changes': TimeoutError()", "remains": 3}
+{"check": "every run was taken up and finished ['ession.py\", line 168, in act\\n    return a \u2026", "passed": false}
+{"check": "6 runs that accept delivered 1 each [(2, 0), (3, 0), (4, 0), (5, 0), (6, 0)]", "passed": false}
+{"check": "3 runs that reject delivered 0 each []", "passed": true}
+{"check": "nothing is left in the cluster", "passed": false}
+{"passed": false, "failed": ["every run was taken up and finished ['ession.py\", line 168, in act\\n    return a", "6 runs that accept delivered 1 each [(2, 0), (3, 0), (4, 0), (5, 0), (6, 0)]", "nothing is left in the cluster"], "seconds": 163}

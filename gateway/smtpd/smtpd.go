@@ -21,9 +21,8 @@ type Backend struct {
 	Ledger *ledger.Ledger
 }
 
-func New(at string, b *Backend) *smtp.Server {
+func New(b *Backend) *smtp.Server {
 	s := smtp.NewServer(b)
-	s.Addr = at
 	s.Domain = "takeback"
 	s.MaxMessageBytes = 25 << 20
 	s.MaxRecipients = 500

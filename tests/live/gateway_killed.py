@@ -2,12 +2,15 @@
 
 import asyncio
 import contextlib
+import errno
 import random
 import sys
 
+import aiohttp
+
 from takeback.session import Session
 from takeback.setup import app, connect, template
-from tests.live.common import Results, delivered, left, open_delivery, ship, state, together, until_sent
+from tests.live.common import Results, alone, delivered, left, open_delivery, ship, state, together, until_sent
 
 PLACES = (
     "mail-before-commit", "mail-after-commit", "cut-after-begin", "cut-after-complete", "decide-before-commit",
@@ -44,16 +47,23 @@ async def trial(tb, start: str, verdict: str, results: Results, place: str | Non
     return {**row, "book": book}
 
 
-async def storm(tb, over: asyncio.Event, results: Results) -> int:
+async def storm(tb, over: asyncio.Event) -> int:
+    """Kills the gateway at random moments, and counts the kills that it did not live to answer."""
     kills = 0
     chance = random.Random(7)
+    url, headers = tb.gateway._url + "/failpoint", dict(tb.gateway._http.headers)
     while not over.is_set():
         with contextlib.suppress(asyncio.TimeoutError):
             await asyncio.wait_for(over.wait(), chance.uniform(0.5, 6))
         if not over.is_set():
-            with contextlib.suppress(Exception):
-                await tb.gateway._http.post(tb.gateway._url + "/failpoint", json={"name": "now", "nth": 1})
-            kills += 1
+            async with aiohttp.ClientSession(headers=headers) as http:
+                try:
+                    async with http.post(url, json={"name": "now", "nth": 1}):
+                        pass
+                except aiohttp.ServerDisconnectedError:
+                    kills += 1
+                except aiohttp.ClientOSError as e:
+                    kills += e.errno in (errno.ECONNRESET, errno.EPIPE)
     return kills
 
 
@@ -62,6 +72,7 @@ async def main() -> None:
     results = Results("gateway_killed" + ("" if which == "both" else f"_{which}"))
     async with connect() as tb:
         start = await template(tb, "odoo")
+        await alone(tb)
         before = len(await delivered())
         rows: list = []
         if which in ("both", "places"):
@@ -71,7 +82,7 @@ async def main() -> None:
                         rows += await together(1, [trial(tb, start, verdict, results, place)])
         if which in ("both", "storm"):
             over = asyncio.Event()
-            killer = asyncio.create_task(storm(tb, over, results))
+            killer = asyncio.create_task(storm(tb, over))
             rows += await together(5, [trial(tb, start, "accept" if i % 2 else "reject", results) for i in range(40)])
             over.set()
             kills = await killer

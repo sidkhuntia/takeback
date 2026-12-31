@@ -103,8 +103,13 @@ class Session:
     async def start(cls, cells: Cells, gateway: Gateway, app: ModuleType, template: str, **more: object) -> Session:
         """A run of its own, on a machine started from the template point."""
         first = await gateway.begin()
-        cell = await cells.start(template, first["run"], first["id"])
-        origin = (await cell.ask("mark"))["lsn"]
+        try:
+            cell = await cells.start(template, first["run"], first["id"])
+            origin = (await cell.ask("mark"))["lsn"]
+        except BaseException:  # such as a cluster that is full: nobody has a session yet that could be closed
+            await gateway.end(first["run"])
+            await cells.clean(first["run"])
+            raise
         self = cls(cells, gateway, app, first["run"], cell, first["id"], origin, **more)  # type: ignore[arg-type]
         self.page = await cell.ask("look", shot=self.shots)
         self.tell("start", run=self.run, timeline=self.timeline, machine=cell.id, shot=self.page.get("shot"))

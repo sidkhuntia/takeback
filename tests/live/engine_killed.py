@@ -17,7 +17,7 @@ from takeback.cells import RUN, Cell, Cells
 from takeback.gateway import Gateway
 from takeback.session import NotNow, Session
 from takeback.setup import app, connect, template
-from tests.live.common import Results, delivered, left, open_delivery, ship, state, together, until_sent
+from tests.live.common import Results, alone, delivered, left, open_delivery, ship, state, together, until_sent
 
 steps = 0
 
@@ -147,6 +147,7 @@ async def main() -> None:
     part, parts = (int(x) for x in (sys.argv[1] if len(sys.argv) > 1 else "0/1").split("/"))
     results = Results("engine_killed" + (f"_{part}" if parts > 1 else ""))
     async with connect() as tb:
+        await alone(tb)
         counts = await asyncio.gather(*(process("one", v, "0") for v in ("accept", "reject")))
         plan = [
             (v, n)

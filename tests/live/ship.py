@@ -8,7 +8,7 @@ import time
 
 from takeback.session import Session
 from takeback.setup import app, connect, template
-from tests.live.common import Results, delivered, left, open_delivery, ship, state, together, until_sent
+from tests.live.common import Results, alone, delivered, left, open_delivery, ship, state, together, until_sent
 
 
 async def trial(tb, start: str, kind: str, results: Results) -> dict:
@@ -69,6 +69,7 @@ async def main() -> None:
     kinds = ["reject"] * n + ["accept"] * (n // 2) + ["reject, then accept"] * (n - n // 2)
     random.Random(2026).shuffle(kinds)
     async with connect() as tb:
+        await alone(tb)
         start = await template(tb, "odoo")
         before = len(await delivered())
         rows = await together(5, [trial(tb, start, kind, results) for kind in kinds])

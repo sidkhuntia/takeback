@@ -57,6 +57,15 @@ func run() error {
 	if len(key) < 16 {
 		return errors.New("TAKEBACK_KEY must be 16 characters or more")
 	}
+	if os.Getenv(child) == "" {
+		return keep(net.JoinHostPort(*listen, *mailPort), net.JoinHostPort(*listen, *apiPort))
+	}
+	mailAt, apiAt, err := inherited()
+	if err != nil {
+		return err
+	}
+	go func() { slog.Error("the gateway ends", "error", parentGone()); os.Exit(1) }()
+
 	l, err := ledger.Open(filepath.Join(os.Getenv("VIRTAX_DATA"), "ledger.db"))
 	if err != nil {
 		return err
@@ -69,11 +78,11 @@ func run() error {
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, syscall.SIGINT)
 	defer stop()
 
-	mail := smtpd.New(net.JoinHostPort(*listen, *mailPort), &smtpd.Backend{Worker: w, Ledger: l})
-	api := &http.Server{Addr: net.JoinHostPort(*listen, *apiPort), Handler: (&control.API{Ledger: l, Worker: w, Key: key, Failpoints: c.Failpoints}).Handler()}
-	ended := make(chan error, 3)
-	go func() { ended <- fmt.Errorf("mail: %w", mail.ListenAndServe()) }()
-	go func() { ended <- fmt.Errorf("control: %w", api.ListenAndServe()) }()
+	mail := smtpd.New(&smtpd.Backend{Worker: w, Ledger: l})
+	api := &http.Server{Handler: (&control.API{Ledger: l, Worker: w, Key: key, Failpoints: c.Failpoints}).Handler()}
+	ended := make(chan error, 3) // whichever part ends first ends the process, and it is started again
+	go func() { ended <- fmt.Errorf("mail: %w", mail.Serve(mailAt)) }()
+	go func() { ended <- fmt.Errorf("control: %w", api.Serve(apiAt)) }()
 	go func() { ended <- (&relay.Sender{Config: c.Relay, Ledger: l}).Run(ctx) }()
 	slog.Info("the gateway listens", "at", *listen, "relay", c.Relay.At, "idempotency_header", c.Relay.KeyHeader, "failpoints", c.Failpoints)
 	select {

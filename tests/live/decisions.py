@@ -6,7 +6,7 @@ import random
 from takeback.gateway import Conflict
 from takeback.session import Session
 from takeback.setup import app, connect, template
-from tests.live.common import Results, delivered, left, open_delivery, ship, together, until_sent
+from tests.live.common import Results, alone, delivered, left, open_delivery, ship, together, until_sent
 
 
 async def trial(tb, start: str, n: int, results: Results) -> dict:
@@ -51,6 +51,7 @@ async def trial(tb, start: str, n: int, results: Results) -> dict:
 async def main() -> None:
     results = Results("decisions")
     async with connect() as tb:
+        await alone(tb)
         start = await template(tb, "odoo")
         before = len(await delivered())
         rows = await together(5, [trial(tb, start, n, results) for n in range(20)])

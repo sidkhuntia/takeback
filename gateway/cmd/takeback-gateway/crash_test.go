@@ -51,7 +51,6 @@ type bench struct {
 	outsideWeb string
 	gateway    *exec.Cmd
 	died       chan struct{}
-	starts     int
 }
 
 var built = struct {
@@ -125,10 +124,16 @@ func (b *bench) must(err error) {
 	}
 }
 
+// restarts says how often the working process died and was started again.
+func (b *bench) restarts() int {
+	log, err := os.ReadFile(b.dir + "/log")
+	b.must(err)
+	return bytes.Count(log, []byte("is started again"))
+}
+
 // start runs the gateway, as the worker does when it ends.
 func (b *bench) start() {
 	b.Helper()
-	b.starts++
 	b.gateway = exec.Command(filepath.Join(b.bin, "takeback-gateway"), "--mail-port", b.mail, "--api-port", b.api, "--listen=", "--config="+b.dir+"/config.json", "--worker="+b.dir+"/worker")
 	b.gateway.Env = []string{"TAKEBACK_KEY=0123456789abcdef", "VIRTAX_DATA=" + b.dir}
 	log, err := os.OpenFile(b.dir+"/log", os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o600)
@@ -148,16 +153,6 @@ func (b *bench) until(what string, ok func() bool) {
 			log, _ := os.ReadFile(b.dir + "/log")
 			b.Fatalf("waited in vain until %s\n%s", what, log)
 		}
-	}
-}
-
-// revive starts the gateway again if it died.
-func (b *bench) revive() {
-	b.Helper()
-	select {
-	case <-b.died:
-		b.start()
-	default:
 	}
 }
 
@@ -191,18 +186,14 @@ type refused struct {
 
 func (r *refused) Error() string { return fmt.Sprint(r.code, " ", r.why) }
 
-// ask is the engine's way: it asks again until it is answered, and starts the gateway when it is gone.
+// ask is the engine's way: it asks again until it is answered.
 func (b *bench) ask(method, path string, body, into any) error {
 	b.Helper()
 	var err error
 	b.until(method+" "+path+" is answered", func() bool {
 		err = b.try(method, path, body, into)
-		if _, ok := err.(*refused); err == nil || ok {
-			return true
-		}
-		<-b.died
-		b.start()
-		return false
+		_, ok := err.(*refused)
+		return err == nil || ok
 	})
 	return err
 }
@@ -218,7 +209,6 @@ const mail = "Message-Id: <42@shop>\r\nFrom: shop@example.com\r\nTo: joel@exampl
 func (b *bench) send() {
 	b.Helper()
 	b.until("the app's mail is taken", func() bool {
-		b.revive()
 		return smtp.SendMail("127.0.0.1:"+b.mail, nil, "shop@example.com", []string{"joel@example.com"}, []byte(mail)) == nil
 	})
 }
@@ -283,7 +273,6 @@ func crash(t *testing.T, header, verdict, place string) {
 	}
 	b.must(b.ask("POST", "/cuts/"+c.ID+"/decide", d, nil))
 	state := func() string {
-		b.revive() // when it was sending that crashed it, nobody asks anything of it
 		var r ledger.Run
 		b.must(b.ask("GET", "/runs/"+first.Run, nil, &r))
 		i := slices.IndexFunc(r.Mail, func(m ledger.Mail) bool { return m.ID == id })
@@ -304,7 +293,7 @@ func crash(t *testing.T, header, verdict, place string) {
 			t.Error("the rewound machine could go on sending")
 		}
 	}
-	b.until("the gateway has died and is back", func() bool { b.revive(); return b.starts == 2 })
+	b.until("the gateway has died and is back", func() bool { return b.restarts() == 1 })
 	time.Sleep(700 * time.Millisecond) // long enough for a second mail, if there were one
 	if n := b.delivered(); n != sent {
 		t.Fatalf("%d mails left, not %d", n, sent)
@@ -318,6 +307,54 @@ func crash(t *testing.T, header, verdict, place string) {
 	if err, ok := b.ask("POST", "/cuts/"+c.ID+"/decide", other, nil).(*refused); !ok || err.code != http.StatusConflict {
 		t.Fatalf("the opposite decision was not refused: %v", err)
 	}
+}
+
+// The gateway is killed as often as it comes up. Whoever calls meanwhile waits, and is not refused.
+func TestThePortsStayOpen(t *testing.T) {
+	b := setUp(t, "")
+	stop, stopped := make(chan struct{}), make(chan struct{})
+	go func() {
+		defer close(stopped)
+		for {
+			select {
+			case <-stop:
+				return
+			default:
+				c, err := net.DialTimeout("tcp", "[::1]:"+b.api, time.Second)
+				if err != nil {
+					t.Errorf("a caller was refused: %v", err)
+					return
+				}
+				c.Close()
+				time.Sleep(5 * time.Millisecond)
+			}
+		}
+	}()
+	for n := 1; n <= 5; n++ {
+		b.until("it answers", func() bool { return b.try("GET", "/health", nil, nil) == nil })
+		_ = b.try("POST", "/failpoint", map[string]any{"name": "now", "nth": 1}, nil)
+		b.until("it is started again", func() bool { return b.restarts() == n })
+	}
+	close(stop)
+	<-stopped
+}
+
+// Without the first process the second must not go on: the worker starts another gateway, and there can be only one.
+func TestTheProcessThatKeepsItDies(t *testing.T) {
+	b := setUp(t, "")
+	var first ledger.Timeline
+	b.must(b.ask("POST", "/runs", nil, &first))
+	b.must(b.gateway.Process.Kill())
+	<-b.died
+	b.until("the working process is gone too", func() bool {
+		l, err := net.Listen("tcp", ":"+b.api)
+		if err == nil {
+			l.Close()
+		}
+		return err == nil
+	})
+	b.start()
+	b.must(b.ask("GET", "/runs/"+first.Run, nil, nil))
 }
 
 func (b *bench) faults(f map[string]any) {

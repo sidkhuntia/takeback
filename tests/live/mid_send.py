@@ -5,7 +5,7 @@ import sys
 
 from takeback.session import Session
 from takeback.setup import app, connect, template
-from tests.live.common import Results, delivered, heard, left, sender, sh, together, until_sent
+from tests.live.common import Results, alone, delivered, heard, left, sender, sh, together, until_sent
 
 
 async def trial(tb, start: str, how: str, n: int, results: Results) -> dict:
@@ -70,6 +70,7 @@ async def main() -> None:
     times = int(sys.argv[1]) if len(sys.argv) > 1 else 5
     results = Results("mid_send")
     async with connect() as tb:
+        await alone(tb)
         start = await template(tb, "odoo")
         before = len(await delivered())
         rows = await together(

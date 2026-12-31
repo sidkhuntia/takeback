@@ -1,0 +1,25 @@
+{"test": "gateway_killed", "at": "2026-12-31 18:29:26 UTC", "commit": "063b742"}
+{"verdict": "accept", "place": "mail-before-commit", "run": "run-ec8261906f3d2f59", "shipped": true, "stands": true, "holds": 2}
+{"verdict": "reject", "place": "mail-before-commit", "run": "run-8574890049ed7c4d", "shipped": false, "stands": true, "holds": 2}
+{"verdict": "accept", "place": "mail-after-commit", "run": "run-0fc1b81613d92a1a", "shipped": true, "stands": true, "holds": 2}
+{"verdict": "reject", "place": "mail-after-commit", "run": "run-2c088129aee7084f", "shipped": false, "stands": true, "holds": 2}
+{"verdict": "accept", "place": "cut-after-begin", "run": "run-b8631fc36f5d5e32", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "cut-after-begin", "run": "run-6dfbc41ce73f2245", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "cut-after-complete", "run": "run-f142aba62d5dffb6", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "cut-after-complete", "run": "run-c811a05c8e8d7e62", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "decide-before-commit", "run": "run-ea2bcfa5dc7801c3", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "decide-before-commit", "run": "run-6d1f61166598c36d", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "decide-after-commit", "run": "run-cb90d4bafcff7be5", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "reject", "place": "decide-after-commit", "run": "run-d741878cb518a314", "shipped": false, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "send-before-claim", "run": "run-df31742725f1c0b4", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "send-after-claim", "run": "run-b8c5252671465c0d", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "send-after-relay", "run": "run-8f5a644b5a84b032", "shipped": true, "stands": true, "holds": 1}
+{"verdict": "accept", "place": "send-after-record", "run": "run-32aaab4a231b328d", "shipped": true, "stands": true, "holds": 1}
+{"check": "the storm killed the gateway 310 times", "passed": true}
+{"check": "every run finished ['ClientConnectorError(ConnectionKey(host=\\'10.64.255.25\\', p \u2026", "passed": false}
+{"check": "6 rejected runs delivered nothing", "passed": true}
+{"check": "10 accepted runs delivered 1 mail each", "passed": true}
+{"check": "every decision stands", "passed": true}
+{"check": "Odoo agrees with the decisions", "passed": true}
+{"check": "the mail server received 10 in all", "passed": true}
+{"passed": false, "failed": ["every run finished ['ClientConnectorError(ConnectionKey(host=\\'10.64.255.25\\', p"], "seconds": 1585}

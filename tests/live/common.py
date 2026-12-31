@@ -17,6 +17,7 @@ from pathlib import Path
 import aiohttp
 import virtax
 
+from takeback.cells import RUN
 from takeback.session import Hold, Session
 
 OUTSIDE = os.environ.get("TAKEBACK_OUTSIDE", "http://127.0.0.1:2580")
@@ -26,6 +27,13 @@ DELIVERY = 13  # WH/OUT/00008 of Odoo's demo data: Gemini Furniture gets an emai
 async def delivered() -> list[dict]:
     async with aiohttp.ClientSession() as http, http.get(f"{OUTSIDE}/delivered") as answer:
         return (await answer.json())["delivered"]
+
+
+async def alone(tb) -> None:
+    """What an earlier run left would take the room and the time of this one, and be counted as its failure."""
+    left = [m.id for m in await tb.client.machine.list() if RUN in m.labels]
+    if left:
+        raise SystemExit(f"{len(left)} machines of other runs are there: stop them, or run `takeback clean`")
 
 
 def ref(page: dict, role_and_name: str) -> str:

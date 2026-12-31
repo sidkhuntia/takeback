@@ -55,7 +55,7 @@ def _parser() -> argparse.ArgumentParser:
     c.add_argument("run", type=Path, help=f"a folder in {TAPES}")
     c.add_argument("to", type=Path)
 
-    sub.add_parser("clean", help="remove the machines and points of every run, and never send their mail")
+    sub.add_parser("clean", help="remove what every run left in the cluster, and never send their mail")
     return p
 
 
@@ -154,7 +154,7 @@ async def _export(a: argparse.Namespace) -> None:
 
 async def _clean(_: argparse.Namespace) -> None:
     async with cluster.connect() as tb:
-        print("removed", await cluster.clean(tb), "machines and points")
+        print("removed", await cluster.clean(tb), "machines, points and disks")
 
 
 def main() -> None:

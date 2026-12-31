@@ -136,11 +136,11 @@ async def template(tb: Takeback, name: str) -> str:
 
 
 async def clean(tb: Takeback) -> int:
-    """Removes the machines and points of every run, whoever left them."""
-    machines = [m for m in await tb.client.machine.list() if RUN in m.labels]
-    points = [p for p in await tb.client.point.list() if RUN in p.labels]
-    for run in {m.labels[RUN] for m in machines} | {p.labels[RUN] for p in points}:
+    """Removes the machines, points and disks of every run, whoever left them."""
+    machines, points = await tb.client.machine.list(), await tb.client.point.list()
+    left = [x.labels[RUN] for x in (*machines, *points, *await tb.client.disk.list()) if RUN in x.labels]
+    for run in set(left):
         with contextlib.suppress(LookupError):
             await tb.gateway.end(run)
         await tb.cells.clean(run)
-    return len(machines) + len(points)
+    return len(left)
