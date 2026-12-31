@@ -66,7 +66,7 @@ async def _setup(a: argparse.Namespace) -> None:
 
 async def _template(a: argparse.Namespace) -> None:
     async with cluster.connect() as tb:
-        print(await cluster.make_template(tb, a.app, a.image))
+        print(await cluster.make_template(tb, a.app, a.image, lambda what: print(what, file=sys.stderr, flush=True)))
 
 
 async def _check(_: argparse.Namespace) -> None:
