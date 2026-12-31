@@ -121,7 +121,7 @@ and a storage pool of 40 GiB. (virtax keeps a quarter of a small pool for new di
 an agent at work takes up to 6. When room runs out, Take-back gives up the oldest undo first, and then says so.) Run
 this on the server that is its worker. You also need Docker, [uv](https://docs.astral.sh/uv/), Go,
 [just](https://just.systems) (or `uvx --from rust-just just`), and either the `claude` command line, signed in, or
-`ANTHROPIC_API_KEY`.
+`ANTHROPIC_API_KEY`. (Every run here used the first; the second has not been tried on a cluster.)
 
 ```sh
 git clone https://github.com/sidkhuntia/takeback && cd takeback
