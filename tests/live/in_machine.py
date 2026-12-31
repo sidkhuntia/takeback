@@ -83,7 +83,6 @@ def ghost(name):
 def patient(how, name):
     line = Line()
     line.begin(name)
-    began = time.monotonic()
     try:
         if how == "unread":
             line.s.sendall(b".\r\n")
@@ -96,16 +95,14 @@ def patient(how, name):
         if how == "half":
             while True:  # an app that writes slowly
                 line.s.sendall(b"and more\r\n")
-                began = time.monotonic()
                 time.sleep(0.05)
                 if os.path.exists("/tmp/go"):
                     line.s.sendall(b".\r\n")
                     break
-        began = time.monotonic()
         print("taken", line.hear(), flush=True)
         return
     except OSError as e:
-        print("broken", round(time.monotonic() - began, 2), e, flush=True)
+        print("broken", round(time.monotonic(), 2), e, flush=True)
     while True:
         try:
             print("taken", fresh(name), flush=True)

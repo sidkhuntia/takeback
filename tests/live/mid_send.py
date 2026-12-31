@@ -15,10 +15,17 @@ async def trial(tb, start: str, how: str, n: int, results: Results) -> dict:
     try:
         capture = cells.capture
 
+        async def uptime(cell) -> float:
+            return float((await sh(tb, cell.id, "cat /proc/uptime")).split()[0])
+
+        captured = 0.0
+
         async def in_the_middle(cell, *more):
+            nonlocal captured
             if how == "unanswered":  # the last line goes out while the gateway holds back its answers
                 await sh(tb, cell.id, "touch /tmp/go")
                 await heard(tb, cell.id, "sent")
+            captured = await uptime(cell)  # the machine's own clock, which goes on from here when it is rewound
             return await capture(cell, *more)
 
         await sender(tb, session.cell.id, f"{how} {name}")
@@ -34,7 +41,7 @@ async def trial(tb, start: str, how: str, n: int, results: Results) -> dict:
             await heard(tb, session.cell.id, "taken")
             hold = await session.act({"action": "press", "key": "Shift"})
         shown = [m["subject"] for m in hold.mail]
-        broken = "broken 0"
+        broken = ""
         await session.reject()
         # In the machine that was captured the app is where it was, and its connection leads nowhere. One that has the
         # gateway's answer in its buffer reads it, and is done; the others hear that the line is dead.
@@ -57,7 +64,7 @@ async def trial(tb, start: str, how: str, n: int, results: Results) -> dict:
     row = {
         "how": how,
         "run": session.run,
-        "heard_after_s": float(broken.split()[1]),
+        "heard_after_s": round(float(broken.split()[1]) - captured, 2) if broken else None,
         "shown": shown,
         "shown_again": shown_again,
         "mail": [m["state"] for m in book["mail"]],
@@ -80,7 +87,9 @@ async def main() -> None:
         broken = [repr(r) for r in rows if isinstance(r, BaseException)]
         rows = [r for r in rows if isinstance(r, dict)]
         results.check(f"every run finished {broken[:3]}", not broken)
-        results.check("the app hears within 2 s that its connection is gone", all(r["heard_after_s"] < 2 for r in rows))
+        results.check(
+            "the app hears within 2 s that its connection is gone", all((r["heard_after_s"] or 0) < 2 for r in rows)
+        )
         results.check(
             "the reviewer is shown the mail once", all(len(r["shown"]) == len(r["shown_again"]) == 1 for r in rows)
         )

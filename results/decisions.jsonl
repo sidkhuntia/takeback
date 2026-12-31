@@ -1,0 +1,27 @@
+{"test": "decisions", "at": "2026-12-31 19:27:06 UTC", "commit": "a0341ab"}
+{"run": "run-7ec08828883225ca", "outcome": "reject", "first": 1, "repeats": 9, "refused": 10, "mail": ["void"], "timelines": 2}
+{"run": "run-64c9d7ab0b0b3fec", "outcome": "reject", "first": 1, "repeats": 9, "refused": 10, "mail": ["void"], "timelines": 2}
+{"run": "run-90bef196c4ea4745", "outcome": "accept", "first": 1, "repeats": 9, "refused": 10, "mail": ["sent"], "timelines": 1}
+{"run": "run-0725a6ce5a20e3d1", "outcome": "reject", "first": 1, "repeats": 9, "refused": 10, "mail": ["void"], "timelines": 2}
+{"run": "run-b4594bc35f5ba518", "outcome": "accept", "first": 1, "repeats": 9, "refused": 10, "mail": ["sent"], "timelines": 1}
+{"run": "run-f8ea7b59fa20961e", "outcome": "reject", "first": 1, "repeats": 9, "refused": 10, "mail": ["void"], "timelines": 2}
+{"run": "run-9e4dd342325290d1", "outcome": "accept", "first": 1, "repeats": 9, "refused": 10, "mail": ["sent"], "timelines": 1}
+{"run": "run-b9625c45911e4f08", "outcome": "reject", "first": 1, "repeats": 9, "refused": 10, "mail": ["void"], "timelines": 2}
+{"run": "run-f77bdc388fc6fe20", "outcome": "reject", "first": 1, "repeats": 9, "refused": 10, "mail": ["void"], "timelines": 2}
+{"run": "run-ec2b2ae8f9b37519", "outcome": "reject", "first": 1, "repeats": 9, "refused": 10, "mail": ["void"], "timelines": 2}
+{"run": "run-4ffa8f5ca4f6f789", "outcome": "accept", "first": 1, "repeats": 9, "refused": 10, "mail": ["sent"], "timelines": 1}
+{"run": "run-970cb078754d156e", "outcome": "reject", "first": 1, "repeats": 9, "refused": 10, "mail": ["void"], "timelines": 2}
+{"run": "run-849f2c2885bbc137", "outcome": "accept", "first": 1, "repeats": 9, "refused": 10, "mail": ["sent"], "timelines": 1}
+{"run": "run-559f7404ef4607da", "outcome": "accept", "first": 1, "repeats": 9, "refused": 10, "mail": ["sent"], "timelines": 1}
+{"run": "run-3a941623a36cde76", "outcome": "accept", "first": 1, "repeats": 9, "refused": 10, "mail": ["sent"], "timelines": 1}
+{"run": "run-eec36948eb1dacfe", "outcome": "accept", "first": 1, "repeats": 9, "refused": 10, "mail": ["sent"], "timelines": 1}
+{"run": "run-9b4ac062662620a5", "outcome": "reject", "first": 1, "repeats": 9, "refused": 10, "mail": ["void"], "timelines": 2}
+{"run": "run-cbbfcb01803637e0", "outcome": "accept", "first": 1, "repeats": 9, "refused": 10, "mail": ["sent"], "timelines": 1}
+{"run": "run-ed71874c08b5d941", "outcome": "accept", "first": 1, "repeats": 9, "refused": 10, "mail": ["sent"], "timelines": 1}
+{"run": "run-2729517f31e5aa43", "outcome": "accept", "first": 1, "repeats": 9, "refused": 10, "mail": ["sent"], "timelines": 1}
+{"check": "every run finished []", "passed": true}
+{"check": "one request decided each hold", "passed": true}
+{"check": "the 9 that agreed heard the same, and the 10 that did not were refused", "passed": true}
+{"check": "the mail followed the outcome", "passed": true}
+{"check": "11 were accepted, 9 rejected, and 11 mails arrived", "passed": true}
+{"passed": true, "failed": [], "seconds": 121}

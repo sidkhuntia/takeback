@@ -120,6 +120,12 @@ crash there, the mail may or may not be on its way.
 Each row is a test that kills the process at that place. The gateway has ten named places
 ([failpoint](../gateway/failpoint/failpoint.go)); the engine is killed before and after each call it makes.
 
+The gateway is two processes. The first opens the two ports and does nothing but keep the second one running
+([keep.go](../gateway/cmd/takeback-gateway/keep.go)). virtax starts a host service that died again too, but after a
+pause that doubles up to 30 seconds. We found that out when our own test killed the gateway faster than that, and no
+run could finish. Now a crash costs milliseconds, and because the ports stay open, whoever calls meanwhile waits in
+line and is not refused.
+
 Decisions are safe to repeat. The first one stands, the same one again gets the same answer, and a different one is
 refused with 409.
 

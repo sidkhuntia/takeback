@@ -14,9 +14,9 @@ from tests.live.common import Results, alone, delivered, left, open_delivery, sh
 async def trial(tb, start: str, kind: str, results: Results) -> dict:
     times: dict[str, list[int]] = {"capture_ms": [], "rewind_ms": []}
 
-    def tell(_: str, **data: object) -> None:
+    def tell(kind: str, **data: object) -> None:
         for name, seen in times.items():
-            if name in data:
+            if name in data and kind != "act":  # which says again how long its capture took
                 seen.append(data[name])
 
     began = time.monotonic()

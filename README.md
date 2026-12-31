@@ -45,8 +45,31 @@ and what happens when each part dies.
 
 ## What we measured
 
-The marks were written down before any test ran: [results/PASSMARKS.md](results/PASSMARKS.md). The counted runs are
-under way, and their results will be in this place and in [results/](results).
+The marks were written down before any test ran: [results/PASSMARKS.md](results/PASSMARKS.md). Email is counted by
+the server that receives it, which knows nothing of the gateway's decisions.
+
+**Does the email do as it is told?** Real Odoo, real cluster, deliveries that email the customer.
+
+| test | runs | what arrived |
+|---|---|---|
+| action taken back | 30 | 0 emails |
+| action kept, half of them after being taken back once | 30 | 1 email each |
+| the same rewind, with email let go at once (the control) | 10 | 10 emails for deliveries that no longer exist |
+| gateway killed at each of its 10 named places | 16 | 1 for each kept, 0 for each taken back |
+| gateway killed 71 times at random, during 40 runs | 40 | 1 for each kept, 0 for each taken back |
+| engine killed before and after each call it makes, another takes over | 128 | 1 for each kept, 0 for each taken back |
+| 20 holds, each decided by 20 requests at once that contradict each other | 20 | one outcome each, and the email followed it |
+| machine captured in the middle of handing over an email | 15 | 1 each |
+| old machine left running after the rewind, and sending in three ways | 2 | 0 emails, and none shown to the reviewer |
+
+AGENTS
+
+**How long does it take?** With five machines at work on 8 processors, saving a running 3 GB machine took 0.67 s in
+the median (p95 3.8 s, 135 captures), and going back until the page was there again took 2.0 s (p95 2.9 s, 45
+rewinds). With one machine at work it was QUIET.
+
+Three of these tests did not pass the first time. Why, and what changed, is in
+[results/attempts](results/attempts/README.md).
 
 ## Limits
 
