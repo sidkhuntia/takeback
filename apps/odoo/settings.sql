@@ -10,6 +10,11 @@ update res_company set stock_move_email_validation = true, stock_move_sms_valida
 delete from mail_template_ir_actions_report_rel
 where mail_template_id = (select res_id from ir_model_data where module = 'stock' and name = 'mail_template_data_delivery_confirmation');
 
+-- Loading the demo data tried to send mail before there was a server for it. Those failures are no part of the office.
+delete from mail_mail where state = 'exception';
+update mail_notification set notification_status = 'sent', failure_type = null, failure_reason = null
+where notification_status = 'exception';
+
 -- Old values are part of the log too, so a change can be shown as "from this to that".
 do $$ declare t text; begin
   for t in select tablename from pg_tables where schemaname = 'public' loop

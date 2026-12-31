@@ -51,7 +51,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 35%); 
 #over { transition: opacity 200ms; }
 #ring { position: absolute; border: 3px solid var(--wait); border-radius: 8px; box-shadow: 0 0 0 4px rgb(255 255 255 / .8); }
 #blank { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--quiet); }
-#caption { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; }
+#caption { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 8px 0; }
 #doing { font-weight: 500; }
 #flip { display: flex; flex: none; }
 #flip button { min-height: 34px; padding: 0 12px; font-size: 14px; }

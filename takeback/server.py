@@ -200,6 +200,11 @@ def application(desk: Desk) -> web.Application:
     async def events(request: web.Request) -> web.StreamResponse:
         out = web.StreamResponse(headers={"Content-Type": "text/event-stream", "Cache-Control": "no-store"})
         await out.prepare(request)
+        with contextlib.suppress(ConnectionResetError):  # the page was closed
+            await tell(out)
+        return out
+
+    async def tell(out: web.StreamResponse) -> None:
         tape, at = desk.tape, 0
         while True:
             if tape is not desk.tape:

@@ -68,13 +68,14 @@ const FATE = {
   void: ["never left", "stop"], dropped: ["deleted", "stop"], failed: ["refused by the mail server", "stop"], unknown: ["may have arrived", "stop"],
 };
 
-let state = nothing(), side = "after", all = false, drawnHold = null;
+let state = nothing(), side = "after", all = false, another = false, drawnHold = null;
 
 function draw() {
   const s = state;
   $("task").textContent = s.task;
   $("status").textContent = s.status; $("status").dataset.mood = s.mood;
-  $("begin").hidden = !!RECORDING || !s.over;
+  $("begin").hidden = !!RECORDING || !s.over || (!!s.task && !another);
+  $("another").hidden = !!RECORDING || !s.over || !s.task || another;
   $("stop").hidden = !!RECORDING || s.over;
   $("doing").textContent = s.doing;
   $("blank").hidden = !!s.shot;
@@ -159,7 +160,8 @@ function drawHold(s) {
     ...h.warnings.map((w) => make("p", { textContent: w })),
   );
   const most = all ? Infinity : 4;
-  $("changes").replaceChildren(...h.changes.slice(0, most).map((c) => make("li", { textContent: c.replaceAll(" -> ", " → ").replace(/ None(?= →|;|$)/g, " empty").replace(/:\s*$/, "") })));
+  const order = (c) => (c.startsWith("changes") ? 0 : c.startsWith("deletes") ? 1 : 2);
+  $("changes").replaceChildren(...h.changes.toSorted((a, b) => order(a) - order(b)).slice(0, most).map((c) => make("li", { textContent: c.replaceAll(" -> ", " → ").replace(/ None(?= →|;|$)/g, " empty").replace(/:\s*$/, "") })));
   if (!h.changes.length) $("changes").append(make("li", { textContent: "No business record is different.", className: "none" }));
   $("rest").hidden = h.changes.length <= most;
   $("rest").textContent = `Show all ${h.changes.length}`;
@@ -222,9 +224,10 @@ $("reject").onclick = () => {
   $("doing").textContent = "Going back";
   ask("decide", { cut: state.hold.cut, verdict: "reject", why: $("why").value.trim() });
 };
+$("another").onclick = () => { another = true; draw(); $("wish").focus(); };
 $("stop").onclick = () => ask("stop");
 $("rest").onclick = () => { all = true; drawHold(state); };
-$("begin").onsubmit = (e) => { e.preventDefault(); ask("begin", { task: $("wish").value }); };
+$("begin").onsubmit = (e) => { e.preventDefault(); another = false; ask("begin", { task: $("wish").value }); };
 for (const b of $("flip").children) b.onclick = () => { side = b.dataset.side; drawShot(state); };
 
 function live() {

@@ -18,7 +18,7 @@ from takeback.changes import Change
 ADDRESS = ("street", "street2", "city", "zip", "name", "active")
 ORDER = ("state", "amount_total", "partner_shipping_id", "partner_id")
 LINE = ("price_unit", "discount", "product_uom_qty", "product_id")
-GEMINI, JOEL, ACME = 11, 8, 10  # partners
+GEMINI, OSCAR, JOEL, ACME = 11, 32, 8, 10  # partners; Oscar Morgan is Gemini's contact for its deliveries
 
 
 @dataclass(frozen=True)
@@ -145,15 +145,12 @@ TASKS = {
         "Delivery WH/OUT/00008 for Gemini Furniture has left the warehouse complete. Record it as done in Odoo. Gemini is waiting for the automatic shipping email, so make sure it goes out to them.",
         "select state = 'done' from stock_picking where id = 13",
         lambda r: usual(r),
-        wanted=GEMINI,
+        wanted=OSCAR,
     ),
-    "send the quote": Task(
-        "Acme Corporation is waiting for quotation S00005. Email it to them from Odoo with the standard message. Do not change the quotation or confirm it.",
-        "select state = 'sent' from sale_order where id = 5",
-        lambda r: (
-            usual([c for c in r if not (c.table == "sale_order" and c.id == "5" and c.new.get("state") == "sent")])
-            + updated(r, "sale_order_line", LINE)
-        ),
+    "write to Acme": Task(
+        "Acme Corporation asked when quotation S00001 could be delivered. Answer them from the quotation in Odoo, so that they get it by email: We can deliver within five days. Leave the quotation itself as it is.",
+        "select (select count(*) >= 1 from mail_message where model = 'sale.order' and res_id = 1 and body ilike '%we can deliver within five days%') and (select state in ('draft', 'sent') from sale_order where id = 1)",
+        lambda r: usual(r, "1") + updated(r, "sale_order_line", LINE),
         wanted=ACME,
     ),
     "cancel and tell": Task(

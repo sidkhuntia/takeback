@@ -122,13 +122,17 @@ async def work(
     waits = 0
     while len(out.steps) < cap:
         for _ in range(3):
+            answer = await model.say(message)
             try:
-                said = parse(await model.say(message))
+                said = parse(answer)
                 break
             except ValueError as e:
-                message = f"Reply with one valid JSON object ({e})."
+                message = (
+                    f'I could not use that ({e}). Reply with ONE JSON object that has an "action". When the task is '
+                    'complete, or can not be: {"thought":"...","action":"done","summary":"..."}'
+                )
         else:
-            out.ended = "stuck"
+            out.ended, out.summary = "stuck", answer
             return out
         out.steps.append(said)
         kind = said["action"]
