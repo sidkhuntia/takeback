@@ -38,7 +38,12 @@ def _parser() -> argparse.ArgumentParser:
         c.add_argument("--model", default=models.DEFAULT)
         if name == "serve":
             c.add_argument("--port", type=int, default=8400)
-            c.add_argument("--ask", choices=["all", "mail"], default="all", help="which holds a person decides")
+            c.add_argument(
+                "--ask",
+                choices=["all", "mail", "never"],
+                default="all",
+                help="which holds a person decides; never keeps everything, to see what an agent does by itself",
+            )
             c.add_argument("--inbox", help="where `outside` tells what arrived, to show it too")
             c.add_argument("--resume", metavar="RUN", help="take up a run whose engine is gone")
             c.add_argument("--task", help="with --resume: what the agent was doing")

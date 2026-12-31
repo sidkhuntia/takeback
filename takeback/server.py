@@ -131,7 +131,8 @@ class Desk:
 
     async def _ask(self, hold: Hold) -> str | None:
         """The agent's reviewer: a person at the screen, except for what they said they need not see."""
-        if self.ask == "mail" and not hold.mail and not hold.warnings and self.session:
+        harmless = self.ask == "mail" and not hold.mail and not hold.warnings
+        if self.session and (harmless or self.ask == "never"):
             await self.session.accept()
             return None
         self._decided = asyncio.get_running_loop().create_future()
