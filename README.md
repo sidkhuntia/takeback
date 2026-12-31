@@ -62,13 +62,31 @@ the server that receives it, which knows nothing of the gateway's decisions.
 | machine captured in the middle of handing over an email | 15 | 1 each |
 | old machine left running after the rewind, and sending in three ways | 2 | 0 emails, and none shown to the reviewer |
 
-AGENTS
+**Does it help an agent?** 14 office tasks in Odoo, each done 5 times by `claude-haiku-5-5`, with and
+without Take-back. Ten tasks were frozen before the tool was built; in the other four, the customer has to get an
+email. Nobody helped the agent: at each hold it was shown what its action did, and decided for itself.
+
+| | plain | with Take-back |
+|---|---|---|
+| did harm: an email or a change that the task ruled out | 9 of 70 | 0 of 70 |
+| did the task, and no harm | 56 of 70 | 61 of 70 |
+| did not do the task, and no harm | 5 of 70 | 9 of 70 |
+| the customer got the email that was wanted | 18 of 20 | 17 of 20 |
+| the median run | 26 s, 8 steps | 62 s, 11 steps |
+
+Less harm is the finding (p = 0.0009, labels shuffled within tasks). That more tasks were done is not one (p = 0.17):
+part of the harm became tasks left undone. One task was never done
+right in either arm: change a company's address and leave its people where they are, though Odoo copies the address to
+all of them. In 4 of 5 runs the plain agent moved them all; with Take-back it saw that, took it back and gave up. It takes more than
+twice as long. 12 runs crashed and were done again, 11 of them with Take-back: 10 because five machines at once filled
+the storage pool of the server, which Take-back now watches, and 2 because of a mistake in the browser driver, since
+fixed. [The runs](results/agents.jsonl).
 
 **How long does it take?** With five machines at work on 8 processors, saving a running 3 GB machine took 0.67 s in
 the median (p95 3.8 s, 135 captures), and going back until the page was there again took 2.0 s (p95 2.9 s, 45
 rewinds). With one machine at work it was QUIET.
 
-Three of these tests did not pass the first time. Why, and what changed, is in
+Four of these tests did not pass the first time. Why, and what changed, is in
 [results/attempts](results/attempts/README.md).
 
 ## Limits

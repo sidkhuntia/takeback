@@ -72,22 +72,31 @@ class Browser:
         if self.waiting.pop(request, None):
             self.last = time.monotonic()
 
-    def settle(self, quiet=0.25, limit=14):
-        """Waits until Odoo has answered everything and shows no spinner."""
-        busy = "()=>!!document.querySelector('.o_loading_indicator, .o_blockUI') || !document.querySelector('.o_action_manager > *')"
+    def settle(self, quiet=0.25, limit=45):
+        """Waits until Odoo has answered everything and shows no spinner. False if that took too long.
+
+        The page is asked when it has nothing to compute, because a machine that has just woken up is slow: a click may
+        still be on its way through Odoo's own code, and the request that comes of it not sent yet."""
+        busy = """() => new Promise(tell => requestIdleCallback(() => tell(
+            !!document.querySelector('.o_loading_indicator, .o_blockUI') || !document.querySelector('.o_action_manager > *')
+        ), {timeout: 3000}))"""
         end = time.monotonic() + limit
         self.last = time.monotonic()
         while time.monotonic() < end:
             self.page.wait_for_timeout(40)
             now = time.monotonic()
-            self.waiting = {r: t for r, t in self.waiting.items() if now - t < 8}
+            self.waiting = {r: t for r, t in self.waiting.items() if now - t < 40}
             if self.waiting or now - self.last <= quiet:
                 continue
+            last = self.last
             try:
-                if not self.page.evaluate(busy):
-                    return
+                still = self.page.evaluate(busy)
             except BrowserError:  # the page went on to another one while it was asked
-                self.last = now
+                self.last = time.monotonic()
+                continue
+            if not still and not self.waiting and self.last == last:
+                return True
+        return False
 
     def look(self, shot):
         seen = {
@@ -129,7 +138,6 @@ class Browser:
             page.wait_for_timeout(1000)
         else:
             raise ValueError(f"there is no action {kind!r}")
-        self.settle()
         return box
 
 
@@ -225,7 +233,8 @@ def handle(browser, wakes, q):
             box = browser.act(q["a"])
         except Exception as e:
             error = str(e).split("\n")[0][:300]
-            browser.settle()
+        if not browser.settle():
+            error = error or "Odoo has not answered yet and is still at work on it"
         return {**browser.look(q.get("shot")), "error": error, "box": box}
     if do == "mark":
         return {"lsn": sql("select pg_current_wal_lsn()")}

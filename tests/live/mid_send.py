@@ -1,6 +1,7 @@
 """Test 6: a machine is captured while an app in it is handing over a mail. See results/PASSMARKS.md."""
 
 import asyncio
+import re
 import sys
 
 from takeback.session import Session
@@ -15,17 +16,14 @@ async def trial(tb, start: str, how: str, n: int, results: Results) -> dict:
     try:
         capture = cells.capture
 
-        async def uptime(cell) -> float:
-            return float((await sh(tb, cell.id, "cat /proc/uptime")).split()[0])
-
-        captured = 0.0
+        asked = 0.0
 
         async def in_the_middle(cell, *more):
-            nonlocal captured
+            nonlocal asked
             if how == "unanswered":  # the last line goes out while the gateway holds back its answers
                 await sh(tb, cell.id, "touch /tmp/go")
                 await heard(tb, cell.id, "sent")
-            captured = await uptime(cell)  # the machine's own clock, which goes on from here when it is rewound
+            asked = float((await sh(tb, cell.id, "cat /proc/uptime")).split()[0])
             return await capture(cell, *more)
 
         await sender(tb, session.cell.id, f"{how} {name}")
@@ -43,6 +41,10 @@ async def trial(tb, start: str, how: str, n: int, results: Results) -> dict:
         shown = [m["subject"] for m in hold.mail]
         broken = ""
         await session.reject()
+        # Every time here is on the machine's own clock, which goes on from the capture when the machine is rewound. Its
+        # kernel says when that was.
+        told = await sh(tb, session.cell.id, "dmesg | grep 'the machine came back' | tail -n 1")
+        woke = float(re.search(r"\[ *([\d.]+)\]", told)[1])
         # In the machine that was captured the app is where it was, and its connection leads nowhere. One that has the
         # gateway's answer in its buffer reads it, and is done; the others hear that the line is dead.
         if how == "half":
@@ -64,7 +66,8 @@ async def trial(tb, start: str, how: str, n: int, results: Results) -> dict:
     row = {
         "how": how,
         "run": session.run,
-        "heard_after_s": round(float(broken.split()[1]) - captured, 2) if broken else None,
+        "heard_after_s": round(float(broken.split()[1]) - woke, 2) if broken else None,
+        "asked_to_capture_before_s": round(woke - asked, 2),
         "shown": shown,
         "shown_again": shown_again,
         "mail": [m["state"] for m in book["mail"]],

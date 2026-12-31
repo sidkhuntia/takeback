@@ -54,7 +54,7 @@ async def ship(session: Session) -> Hold:
     """Validates the delivery, which ships the goods and mails the customer, until the hold shows both."""
     for _ in range(6):
         hold = await session.act({"action": "click", "ref": ref(session.page, 'button "Validate"')})
-        assert hold, "shipping held nothing"
+        assert hold, f"shipping held nothing: {session.page['error']}, {session.page['url']}"
         if len(hold.mail) == 1 and not hold.warnings:
             return hold
         await session.reject()  # what the hold asks for when the mail did not come through whole
