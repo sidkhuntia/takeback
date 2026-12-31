@@ -74,7 +74,7 @@ async def stanza(image: str, relay: str, header: str, failpoints: bool) -> str:
         value = key().encode()
         if stores:
             store = stores[0]
-            await client.secret.set(store, SECRET, value)
+            await client.secret.set(virtax.SecretRef(store=store.id, name=SECRET), value)
         else:
             store = await client.secret.create_store(name=STORE, secrets={SECRET: value})
     return STANZA.format(

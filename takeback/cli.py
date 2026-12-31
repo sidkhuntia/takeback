@@ -9,6 +9,9 @@ import os
 import sys
 from pathlib import Path
 
+import aiohttp
+import virtax
+
 from takeback import agent, models
 from takeback import setup as cluster
 from takeback.session import Hold, NotNow, Session
@@ -166,3 +169,9 @@ def main() -> None:
         pass
     except NotNow as e:
         raise SystemExit(str(e)) from None
+    except (aiohttp.ClientConnectionError, asyncio.TimeoutError):
+        raise SystemExit(
+            "the gateway does not answer: is it in cluster.toml, and did `virtax-install up` go well?"
+        ) from None
+    except virtax.VirtaxError as e:
+        raise SystemExit(f"virtax: {e}") from None
