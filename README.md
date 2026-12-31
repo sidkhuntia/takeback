@@ -12,7 +12,7 @@ never leaves.
 [with it, the shipment is taken back, done again, and kept without its email](https://takeback.sidkhuntia.in/take-back/).
 They are in [docs/demo](docs/demo) too.
 
-Built on [virtax](https://github.com/virtax/virtax) for the virtax hackathon, from 31 December 2026 to 2 January 2027.
+Built on [virtax](https://github.com/boxd-sh/virtax) for the virtax hackathon, from 31 December 2026 to 2 January 2027.
 
 ## Why
 
