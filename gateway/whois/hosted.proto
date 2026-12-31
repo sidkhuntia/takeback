@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+// What this gateway uses of virtax's virtax/cluster/hosted.proto and cluster.proto (0.1.27), with the same names and
+// numbers. A machine carries more than this; protobuf skips what is not named here.
+package virtax.cluster;
+
+option go_package = "github.com/sidkhuntia/takeback/gateway/whois/hostedpb";
+
+service Hosted {
+  rpc WhoIs(WhoIsRequest) returns (Placed);
+}
+
+message WhoIsRequest {
+  string address = 1;
+}
+
+message Placed {
+  string id = 1;
+  string name = 10;
+  map<string, string> labels = 11;
+}
