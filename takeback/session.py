@@ -94,6 +94,7 @@ class Session:
     origin: str  # where in the database's log the run began
     page: dict = field(default_factory=dict)
     hold: Hold | None = None
+    deleted: int = 0  # how many emails the last decision kept from leaving, though what made them stands
     shots: bool = False
     tell: Callable[..., None] = lambda kind, **data: None
     _cut: dict | None = None  # open, and nothing has shown yet
@@ -280,6 +281,7 @@ class Session:
             self._later(self.cells.forget(point))
         self._kept = self._kept[-KEEP:]
         self.hold = self._cut = None
+        self.deleted = len(drop)
         self.tell("accept", cut=hold.cut, send=send, drop=drop)
         return self.page
 

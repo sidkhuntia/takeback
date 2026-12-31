@@ -1,0 +1,7 @@
+// The two recordings in docs/demo, as a site: pnpm dlx wrangler deploy
+{
+  "name": "takeback-demo",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "./docs/demo" },
+  "routes": [{ "pattern": "takeback.sidkhuntia.in", "custom_domain": true }]
+}

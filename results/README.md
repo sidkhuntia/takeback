@@ -21,3 +21,5 @@ processors. So the times are those of a full server.
 
 Everything here ran on commit 4f5b3dd with the two published images: tests 1 to 6 and the times one after another,
 then the agents three at a time, then test 8.
+Since then only this has changed in the engine: what an agent is told after a person, and not the agent itself, has
+decided about a hold.

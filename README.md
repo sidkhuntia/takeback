@@ -5,6 +5,13 @@ the app, its database, the browser, the half-filled form. When an action stores 
 held until somebody says that it may stand. If they say no, the machine goes back to the moment before, and the email
 never leaves.
 
+![The screen while an action is held: the email it would send, what it saved, and the choice to keep it or take it back](docs/screen.png)
+
+**Watch it in your browser.** Two recorded runs of the same agent with the same task:
+[without Take-back, the customer gets the email](https://takeback.sidkhuntia.in/mistake/), and
+[with it, the shipment is taken back, done again, and kept without its email](https://takeback.sidkhuntia.in/take-back/).
+They are in [docs/demo](docs/demo) too.
+
 Built on [virtax](https://github.com/virtax/virtax) for the virtax hackathon, from 31 December 2026 to 2 January 2027.
 
 ## Why
@@ -156,6 +163,7 @@ To build the images yourself, see `just images`.
 | [gateway/](gateway) | the mail gateway: ledger, SMTP server, relay, control API, and `outside`, a mail server for tests |
 | [takeback/](takeback) | the engine, the agent, the command line and the screen |
 | [apps/odoo/](apps/odoo) | the Odoo machine: its image, the browser driver in it, and what its changes are called |
+| [docs/](docs) | the design, and two recorded runs |
 | [tests/](tests) | unit tests, the [live tests](tests/live) and the [agent trials](tests/agents) |
 | [results/](results) | the pass marks, written before the tests, and every run of each test |
 

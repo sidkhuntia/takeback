@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take-back</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 9h14a7 7 0 0 1 0 14H9' fill='none' stroke='%231d6b57' stroke-width='4'/><path d='M12 16l-7 7 7 7' fill='none' stroke='%231d6b57' stroke-width='4'/></svg>">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<header>
+  <h1>Take-back</h1>
+  <p id="task"></p>
+  <p id="status" role="status"></p>
+  <button id="stop" type="button" hidden>Stop the agent</button>
+  <button id="another" type="button" hidden>New task</button>
+</header>
+
+<form id="begin" hidden>
+  <label for="wish">What should the agent do in Odoo?</label>
+  <textarea id="wish" rows="2" required></textarea>
+  <button class="main">Start the agent</button>
+</form>
+
+<div id="player" hidden>
+  <button id="play" type="button">Pause</button>
+  <input id="seek" type="range" min="0" value="0" step="1" aria-label="Position in the recording">
+  <label>Speed <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+  <span id="clock"></span>
+</div>
+
+<main>
+  <section id="view" aria-label="The agent's browser">
+    <div id="frame">
+      <img id="under" alt="">
+      <img id="over" alt="The page the agent sees">
+      <i id="ring" hidden></i>
+      <p id="blank">The agent's browser shows here once a task starts.</p>
+    </div>
+    <div id="caption">
+      <p id="doing"></p>
+      <div id="flip" role="group" aria-label="Which page to show" hidden>
+        <button type="button" data-side="before" aria-pressed="false">Before</button>
+        <button type="button" data-side="after" aria-pressed="true">After</button>
+      </div>
+    </div>
+    <div id="below">
+      <div>
+        <div id="track" tabindex="0" aria-label="Every action, and where the run went back"></div>
+        <ul id="key">
+          <li><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" class="passed"/></svg>saved nothing</li>
+          <li><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" class="kept"/></svg>kept</li>
+          <li><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" class="held"/></svg>waits for you</li>
+          <li><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" class="taken"/></svg>taken back</li>
+        </ul>
+      </div>
+      <section id="inbox" aria-labelledby="inbox-title" hidden>
+        <h2 id="inbox-title">Email that reached customers</h2>
+        <ul id="arrived"></ul>
+      </section>
+    </div>
+  </section>
+
+  <div id="side">
+    <section id="hold" hidden aria-labelledby="hold-title">
+      <h2 id="hold-title"></h2>
+      <p id="late" hidden>This showed only after the action had looked finished.</p>
+      <div id="letters"></div>
+      <h3>What it saved</h3>
+      <ul id="changes"></ul>
+      <button id="rest" type="button" class="plain" hidden></button>
+      <label for="why">Tell the agent why, if you take it back</label>
+      <input id="why" autocomplete="off">
+      <div class="two">
+        <button id="reject" type="button">Take it back</button>
+        <button id="accept" type="button" class="main"></button>
+      </div>
+    </section>
+
+    <section aria-labelledby="mail-title">
+      <h2 id="mail-title">Email the app has sent</h2>
+      <ul id="mail"></ul>
+    </section>
+
+    <section id="log" aria-labelledby="log-title">
+      <h2 id="log-title">What the agent did</h2>
+      <ol id="steps"></ol>
+    </section>
+  </div>
+</main>
+<p id="trouble" role="alert" hidden></p>
+<script src="recording.js" onerror="window.RECORDING = null"></script>
+<script src="screen.js"></script>
+</body>
+</html>

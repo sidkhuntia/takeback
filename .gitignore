@@ -10,3 +10,4 @@ cluster.toml
 *.log
 outside.jsonl
 /outside
+.wrangler/
