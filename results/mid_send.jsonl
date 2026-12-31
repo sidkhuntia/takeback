@@ -1,22 +1,22 @@
-{"test": "mid_send", "at": "2026-12-31 21:18:02 UTC", "commit": "c5b8944"}
-{"how": "half", "run": "run-fb0ef5fc77115520", "heard_after_s": 1.06, "asked_to_capture_before_s": 0.16, "shown": ["half-3"], "shown_again": ["half-3"], "mail": ["void", "sent"]}
-{"how": "half", "run": "run-2b54fe060ec1ce9a", "heard_after_s": 1.16, "asked_to_capture_before_s": 0.26, "shown": ["half-4"], "shown_again": ["half-4"], "mail": ["void", "sent"]}
-{"how": "half", "run": "run-4851338572661cff", "heard_after_s": 1.68, "asked_to_capture_before_s": 0.17, "shown": ["half-2"], "shown_again": ["half-2"], "mail": ["void", "sent"]}
-{"how": "half", "run": "run-829be217f8c758bd", "heard_after_s": 1.66, "asked_to_capture_before_s": 0.55, "shown": ["half-0"], "shown_again": ["half-0"], "mail": ["void", "sent"]}
-{"how": "half", "run": "run-8d489535ef8f7f6e", "heard_after_s": 1.5, "asked_to_capture_before_s": 0.36, "shown": ["half-1"], "shown_again": ["half-1"], "mail": ["void", "sent"]}
-{"how": "unanswered", "run": "run-6eedf6ba006343af", "heard_after_s": 1.18, "asked_to_capture_before_s": 0.12, "shown": ["unanswered-0"], "shown_again": ["unanswered-0"], "mail": ["void", "sent"]}
-{"how": "unanswered", "run": "run-b0a5cb56173e21fc", "heard_after_s": 1.09, "asked_to_capture_before_s": 0.23, "shown": ["unanswered-2"], "shown_again": ["unanswered-2"], "mail": ["void", "sent"]}
-{"how": "unanswered", "run": "run-96448ba83678ce0a", "heard_after_s": 1.39, "asked_to_capture_before_s": 0.12, "shown": ["unanswered-1"], "shown_again": ["unanswered-1"], "mail": ["void", "sent"]}
-{"how": "unanswered", "run": "run-75122638020962c6", "heard_after_s": 1.53, "asked_to_capture_before_s": 0.41, "shown": ["unanswered-4"], "shown_again": ["unanswered-4"], "mail": ["void", "sent"]}
-{"how": "unanswered", "run": "run-2b4fe0442eccffd9", "heard_after_s": 1.52, "asked_to_capture_before_s": 0.32, "shown": ["unanswered-3"], "shown_again": ["unanswered-3"], "mail": ["void", "sent"]}
-{"how": "unread", "run": "run-0240882a643a2d72", "heard_after_s": null, "asked_to_capture_before_s": 0.21, "shown": ["unread-0"], "shown_again": ["unread-0"], "mail": ["sent"]}
-{"how": "unread", "run": "run-417d72cfaa2601c3", "heard_after_s": null, "asked_to_capture_before_s": 0.2, "shown": ["unread-1"], "shown_again": ["unread-1"], "mail": ["sent"]}
-{"how": "unread", "run": "run-2c597b69d5aaeb01", "heard_after_s": null, "asked_to_capture_before_s": 0.34, "shown": ["unread-2"], "shown_again": ["unread-2"], "mail": ["sent"]}
-{"how": "unread", "run": "run-af78467397ab30bc", "heard_after_s": null, "asked_to_capture_before_s": 0.48, "shown": ["unread-3"], "shown_again": ["unread-3"], "mail": ["sent"]}
-{"how": "unread", "run": "run-31eefe675c5815e3", "heard_after_s": null, "asked_to_capture_before_s": 0.54, "shown": ["unread-4"], "shown_again": ["unread-4"], "mail": ["sent"]}
+{"test": "mid_send", "at": "2026-12-31 22:22:41 UTC", "commit": "4f5b3dd"}
+{"how": "half", "run": "run-a093c57e31c1faae", "heard_after_s": 1.6, "asked_to_capture_before_s": 0.17, "shown": ["half-3"], "shown_again": ["half-3"], "mail": ["void", "sent"]}
+{"how": "half", "run": "run-d2566dc16016b0fa", "heard_after_s": 0.6, "asked_to_capture_before_s": 0.3, "shown": ["half-4"], "shown_again": ["half-4"], "mail": ["void", "sent"]}
+{"how": "half", "run": "run-0b0266559150e88a", "heard_after_s": 1.27, "asked_to_capture_before_s": 0.32, "shown": ["half-1"], "shown_again": ["half-1"], "mail": ["void", "sent"]}
+{"how": "half", "run": "run-7746f2000e3a5619", "heard_after_s": 1.74, "asked_to_capture_before_s": 0.41, "shown": ["half-2"], "shown_again": ["half-2"], "mail": ["void", "sent"]}
+{"how": "half", "run": "run-44670f8c8d1471e2", "heard_after_s": 1.25, "asked_to_capture_before_s": 0.58, "shown": ["half-0"], "shown_again": ["half-0"], "mail": ["void", "sent"]}
+{"how": "unanswered", "run": "run-de1fb277b0e19321", "heard_after_s": 0.63, "asked_to_capture_before_s": 0.33, "shown": ["unanswered-0"], "shown_again": ["unanswered-0"], "mail": ["void", "sent"]}
+{"how": "unanswered", "run": "run-bb6ad4178f639f3a", "heard_after_s": 1.23, "asked_to_capture_before_s": 0.34, "shown": ["unanswered-1"], "shown_again": ["unanswered-1"], "mail": ["void", "sent"]}
+{"how": "unanswered", "run": "run-2fd34b287e0d1a98", "heard_after_s": 0.72, "asked_to_capture_before_s": 0.44, "shown": ["unanswered-2"], "shown_again": ["unanswered-2"], "mail": ["void", "sent"]}
+{"how": "unanswered", "run": "run-bd06ba6fe034b8f5", "heard_after_s": 0.98, "asked_to_capture_before_s": 0.35, "shown": ["unanswered-3"], "shown_again": ["unanswered-3"], "mail": ["void", "sent"]}
+{"how": "unanswered", "run": "run-ccf6b353891d610d", "heard_after_s": 1.63, "asked_to_capture_before_s": 0.27, "shown": ["unanswered-4"], "shown_again": ["unanswered-4"], "mail": ["void", "sent"]}
+{"how": "unread", "run": "run-92a94b8d068bd023", "heard_after_s": null, "asked_to_capture_before_s": 0.22, "shown": ["unread-0"], "shown_again": ["unread-0"], "mail": ["sent"]}
+{"how": "unread", "run": "run-695c372f2a964ebe", "heard_after_s": null, "asked_to_capture_before_s": 0.2, "shown": ["unread-1"], "shown_again": ["unread-1"], "mail": ["sent"]}
+{"how": "unread", "run": "run-945dfb245063b693", "heard_after_s": null, "asked_to_capture_before_s": 0.22, "shown": ["unread-3"], "shown_again": ["unread-3"], "mail": ["sent"]}
+{"how": "unread", "run": "run-19e69d1762c4f55f", "heard_after_s": null, "asked_to_capture_before_s": 0.27, "shown": ["unread-2"], "shown_again": ["unread-2"], "mail": ["sent"]}
+{"how": "unread", "run": "run-a390bf8b7a22e6ca", "heard_after_s": null, "asked_to_capture_before_s": 0.91, "shown": ["unread-4"], "shown_again": ["unread-4"], "mail": ["sent"]}
 {"check": "every run finished []", "passed": true}
 {"check": "the app hears within 2 s that its connection is gone", "passed": true}
 {"check": "the reviewer is shown the mail once", "passed": true}
 {"check": "exactly 1 mail of each run was delivered", "passed": true}
 {"check": "the mail server received 15 in all", "passed": true}
-{"passed": true, "failed": [], "seconds": 41}
+{"passed": true, "failed": [], "seconds": 40}

@@ -31,7 +31,7 @@ async def main() -> None:
         await alone(tb)
         start = await template(tb, "odoo")
         before = len(await delivered())
-        rows = await together(4, [trial(tb, start, v, results) for v in ["accept", "reject"] * 5])
+        rows = await together(2, [trial(tb, start, v, results) for v in ["accept", "reject"] * 5])
         world = (await delivered())[before:]
         broken = [repr(r) for r in rows if isinstance(r, BaseException)]
         rows = [r for r in rows if isinstance(r, dict)]

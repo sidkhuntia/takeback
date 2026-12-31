@@ -1,81 +1,81 @@
-{"test": "ship", "at": "2026-12-31 21:20:59 UTC", "commit": "c5b8944"}
-{"kind": "reject", "run": "run-bd950d4bfcb05708", "shipped": false, "mail": ["void"], "capture_ms": [407, 778], "rewind_ms": [2493], "seconds": 28.5}
-{"kind": "reject", "run": "run-c54ae210c61ee9e2", "shipped": false, "mail": ["void"], "capture_ms": [685, 1247], "rewind_ms": [2535], "seconds": 29.4}
-{"kind": "reject, then accept", "run": "run-bf288788405743f0", "shipped": true, "mail": ["void", "sent"], "capture_ms": [457, 917, 825], "rewind_ms": [2526], "seconds": 36.0}
-{"kind": "reject, then accept", "run": "run-6ef31c2bb9abd2c1", "shipped": true, "mail": ["void", "sent"], "capture_ms": [490, 1330, 713], "rewind_ms": [3103], "seconds": 37.3}
-{"kind": "reject, then accept", "run": "run-4030004c053f4d6d", "shipped": true, "mail": ["void", "sent"], "capture_ms": [466, 1017, 645], "rewind_ms": [2042], "seconds": 37.6}
-{"kind": "accept", "run": "run-94c5d38c27bc1169", "shipped": true, "mail": ["sent"], "capture_ms": [364, 557], "rewind_ms": [], "seconds": 23.4}
-{"kind": "reject", "run": "run-7dd42692cf234225", "shipped": false, "mail": ["void"], "capture_ms": [361, 676], "rewind_ms": [1679], "seconds": 25.8}
-{"kind": "accept", "run": "run-4943896414821934", "shipped": true, "mail": ["sent"], "capture_ms": [228, 512], "rewind_ms": [], "seconds": 22.1}
-{"kind": "accept", "run": "run-aed1eae6a8725364", "shipped": true, "mail": ["sent"], "capture_ms": [393, 657], "rewind_ms": [], "seconds": 22.6}
-{"kind": "reject", "run": "run-34e398e89f0d1709", "shipped": false, "mail": ["void"], "capture_ms": [271, 762], "rewind_ms": [1921], "seconds": 25.8}
-{"kind": "accept", "run": "run-30702e146ef16bdf", "shipped": true, "mail": ["sent"], "capture_ms": [302, 800], "rewind_ms": [], "seconds": 22.8}
-{"kind": "reject", "run": "run-23b3634cf72eb803", "shipped": false, "mail": ["void"], "capture_ms": [322, 667], "rewind_ms": [1707], "seconds": 26.5}
-{"kind": "reject", "run": "run-1b4a773e87eda276", "shipped": false, "mail": ["void"], "capture_ms": [313, 539], "rewind_ms": [2067], "seconds": 26.6}
-{"kind": "reject", "run": "run-742b1b9b956b12c1", "shipped": false, "mail": ["void"], "capture_ms": [354, 714], "rewind_ms": [2225], "seconds": 27.1}
-{"kind": "reject, then accept", "run": "run-482b74cd2ee50d1a", "shipped": true, "mail": ["void", "sent"], "capture_ms": [428, 733, 714], "rewind_ms": [2111], "seconds": 34.7}
-{"kind": "reject", "run": "run-f146725bea65773e", "shipped": false, "mail": ["void"], "capture_ms": [334, 663], "rewind_ms": [1927], "seconds": 25.9}
-{"kind": "reject", "run": "run-a0cae737f8e23210", "shipped": false, "mail": ["void"], "capture_ms": [432, 660], "rewind_ms": [1912], "seconds": 26.5}
-{"kind": "accept", "run": "run-e55fa97e9f5e714f", "shipped": true, "mail": ["sent"], "capture_ms": [318, 641], "rewind_ms": [], "seconds": 22.8}
-{"kind": "reject", "run": "run-8e3ed54da82c6271", "shipped": false, "mail": ["void"], "capture_ms": [394, 672], "rewind_ms": [1989], "seconds": 26.5}
-{"kind": "reject", "run": "run-21ecd03b9eec7dac", "shipped": false, "mail": ["void"], "capture_ms": [280, 602], "rewind_ms": [2037], "seconds": 26.5}
-{"kind": "reject", "run": "run-6ed1b7f23309e332", "shipped": false, "mail": ["void"], "capture_ms": [235, 728], "rewind_ms": [2210], "seconds": 26.7}
-{"kind": "reject", "run": "run-8937efb42a405128", "shipped": false, "mail": ["void"], "capture_ms": [358, 779], "rewind_ms": [2159], "seconds": 27.5}
-{"kind": "reject", "run": "run-b0578d62e668e299", "shipped": false, "mail": ["void"], "capture_ms": [348, 676], "rewind_ms": [2043], "seconds": 26.3}
-{"kind": "reject, then accept", "run": "run-397f514cebb68f98", "shipped": true, "mail": ["void", "sent"], "capture_ms": [336, 507, 757], "rewind_ms": [1982], "seconds": 34.1}
-{"kind": "reject", "run": "run-7850ef1c411a17a9", "shipped": false, "mail": ["void"], "capture_ms": [254, 724], "rewind_ms": [2017], "seconds": 26.2}
-{"kind": "accept", "run": "run-0943a7a2faeaf5a6", "shipped": true, "mail": ["sent"], "capture_ms": [325, 853], "rewind_ms": [], "seconds": 23.0}
-{"kind": "reject", "run": "run-bbb021f95c7b1b72", "shipped": false, "mail": ["void"], "capture_ms": [233, 645], "rewind_ms": [2207], "seconds": 26.2}
-{"kind": "reject", "run": "run-6f0fcee0ef37f728", "shipped": false, "mail": ["void"], "capture_ms": [298, 701], "rewind_ms": [2335], "seconds": 26.2}
-{"kind": "reject, then accept", "run": "run-82e1a69a54e779b1", "shipped": true, "mail": ["void", "sent"], "capture_ms": [405, 610, 808], "rewind_ms": [2592], "seconds": 34.2}
-{"kind": "reject", "run": "run-a6d93db38ac05a78", "shipped": false, "mail": ["void"], "capture_ms": [522, 587], "rewind_ms": [2279], "seconds": 26.5}
-{"kind": "reject", "run": "run-d91e8e5a80f08d04", "shipped": false, "mail": ["void"], "capture_ms": [463, 716], "rewind_ms": [2675], "seconds": 27.7}
-{"kind": "reject", "run": "run-162179fd49a260e0", "shipped": false, "mail": ["void"], "capture_ms": [267, 671], "rewind_ms": [2164], "seconds": 26.6}
-{"kind": "accept", "run": "run-1a0258a3a755b408", "shipped": true, "mail": ["sent"], "capture_ms": [453, 616], "rewind_ms": [], "seconds": 23.8}
-{"kind": "reject, then accept", "run": "run-27671bfb43108a06", "shipped": true, "mail": ["void", "sent"], "capture_ms": [330, 739, 816], "rewind_ms": [2180], "seconds": 35.9}
-{"kind": "reject, then accept", "run": "run-8fccc90f6b3c8eae", "shipped": true, "mail": ["void", "sent"], "capture_ms": [407, 587, 710], "rewind_ms": [1824], "seconds": 34.6}
-{"kind": "reject, then accept", "run": "run-f9510fa0bf520d97", "shipped": true, "mail": ["void", "sent"], "capture_ms": [372, 722, 605], "rewind_ms": [3362], "seconds": 35.3}
-{"kind": "reject, then accept", "run": "run-3006b96c2fcc4094", "shipped": true, "mail": ["void", "sent"], "capture_ms": [331, 632, 600], "rewind_ms": [2154], "seconds": 35.1}
-{"kind": "reject", "run": "run-2a10aac5bc404a8d", "shipped": false, "mail": ["void"], "capture_ms": [243, 721], "rewind_ms": [2265], "seconds": 26.8}
-{"kind": "reject", "run": "run-6402f4bb077bcc1b", "shipped": false, "mail": ["void"], "capture_ms": [338, 666], "rewind_ms": [2212], "seconds": 27.0}
-{"kind": "reject, then accept", "run": "run-f7fbeee89e202410", "shipped": true, "mail": ["void", "sent"], "capture_ms": [250, 699, 687], "rewind_ms": [1675], "seconds": 34.6}
-{"kind": "reject, then accept", "run": "run-a663768cc94c0ab1", "shipped": true, "mail": ["void", "sent"], "capture_ms": [316, 570, 590], "rewind_ms": [1904], "seconds": 34.3}
-{"kind": "reject", "run": "run-72ff104c951df6f4", "shipped": false, "mail": ["void"], "capture_ms": [363, 707], "rewind_ms": [1776], "seconds": 26.3}
-{"kind": "reject", "run": "run-ae6283530635a72d", "shipped": false, "mail": ["void"], "capture_ms": [308, 688], "rewind_ms": [1831], "seconds": 26.5}
-{"kind": "reject", "run": "run-95daecfe6436a72d", "shipped": false, "mail": ["void"], "capture_ms": [505, 762], "rewind_ms": [1550], "seconds": 26.1}
-{"kind": "accept", "run": "run-53e77f3d0781274c", "shipped": true, "mail": ["sent"], "capture_ms": [471, 656], "rewind_ms": [], "seconds": 24.2}
-{"kind": "accept", "run": "run-6a15cd1c19168868", "shipped": true, "mail": ["sent"], "capture_ms": [433, 662], "rewind_ms": [], "seconds": 24.3}
-{"kind": "reject, then accept", "run": "run-c0d3c1c17d5cbb4c", "shipped": true, "mail": ["void", "sent"], "capture_ms": [432, 796, 818], "rewind_ms": [2574], "seconds": 35.5}
-{"kind": "accept", "run": "run-f62ceb450eadbc01", "shipped": true, "mail": ["sent"], "capture_ms": [537, 724], "rewind_ms": [], "seconds": 24.3}
-{"kind": "reject", "run": "run-e0c7f0d694fe7b37", "shipped": false, "mail": ["void"], "capture_ms": [397, 856], "rewind_ms": [2164], "seconds": 27.1}
-{"kind": "reject, then accept", "run": "run-ca606768392c7e74", "shipped": true, "mail": ["void", "sent"], "capture_ms": [345, 640, 792], "rewind_ms": [1987], "seconds": 35.7}
-{"kind": "accept", "run": "run-d738f88fa4c86840", "shipped": true, "mail": ["sent"], "capture_ms": [686, 716], "rewind_ms": [], "seconds": 23.9}
-{"kind": "accept", "run": "run-941e2de7a7e6c9a2", "shipped": true, "mail": ["sent"], "capture_ms": [283, 980], "rewind_ms": [], "seconds": 23.4}
-{"kind": "accept", "run": "run-bc43b199093cb79e", "shipped": true, "mail": ["sent"], "capture_ms": [634, 973], "rewind_ms": [], "seconds": 25.4}
-{"kind": "reject", "run": "run-8c7481a37c0aa312", "shipped": false, "mail": ["void"], "capture_ms": [473, 640], "rewind_ms": [1862], "seconds": 27.5}
-{"kind": "reject", "run": "run-b1dfe8754cb1ae0b", "shipped": false, "mail": ["void"], "capture_ms": [366, 497], "rewind_ms": [2019], "seconds": 27.7}
-{"kind": "accept", "run": "run-7216b8491a4b6ce4", "shipped": true, "mail": ["sent"], "capture_ms": [320, 739], "rewind_ms": [], "seconds": 24.2}
-{"kind": "accept", "run": "run-f1b8a5c1983654cb", "shipped": true, "mail": ["sent"], "capture_ms": [405, 727], "rewind_ms": [], "seconds": 22.8}
-{"kind": "reject, then accept", "run": "run-7484c02a9bb52672", "shipped": true, "mail": ["void", "sent"], "capture_ms": [458, 669, 690], "rewind_ms": [1957], "seconds": 29.3}
-{"kind": "reject", "run": "run-401ca8cd8d14494f", "shipped": false, "mail": ["void"], "capture_ms": [334, 613], "rewind_ms": [1779], "seconds": 23.0}
-{"kind": "reject", "run": "run-7497c2bb215c3b0d", "shipped": false, "mail": ["void"], "capture_ms": [400, 737], "rewind_ms": [909], "seconds": 21.9}
+{"test": "ship", "at": "2026-12-31 22:25:48 UTC", "commit": "4f5b3dd"}
+{"kind": "reject", "run": "run-60226932086f8c1c", "shipped": false, "mail": ["void"], "capture_ms": [418, 673], "rewind_ms": [2472], "seconds": 29.7}
+{"kind": "reject", "run": "run-026e13f2ff017396", "shipped": false, "mail": ["void"], "capture_ms": [399, 1398], "rewind_ms": [1986], "seconds": 31.1}
+{"kind": "reject, then accept", "run": "run-44e3d4e5f5593ab8", "shipped": true, "mail": ["void", "sent"], "capture_ms": [311, 1382, 789], "rewind_ms": [1713], "seconds": 40.2}
+{"kind": "reject, then accept", "run": "run-7ea3c746e6ed0679", "shipped": true, "mail": ["void", "sent"], "capture_ms": [458, 1374, 1082], "rewind_ms": [1768], "seconds": 40.2}
+{"kind": "reject, then accept", "run": "run-24c4e61d51ee900f", "shipped": true, "mail": ["void", "sent"], "capture_ms": [349, 1200, 596], "rewind_ms": [1885], "seconds": 40.8}
+{"kind": "accept", "run": "run-d66cd7bde362304e", "shipped": true, "mail": ["sent"], "capture_ms": [259, 659], "rewind_ms": [], "seconds": 27.7}
+{"kind": "reject", "run": "run-0edb9632b481bcf8", "shipped": false, "mail": ["void"], "capture_ms": [404, 571], "rewind_ms": [1666], "seconds": 30.3}
+{"kind": "accept", "run": "run-678a315df3a6df40", "shipped": true, "mail": ["sent"], "capture_ms": [690, 896], "rewind_ms": [], "seconds": 26.8}
+{"kind": "accept", "run": "run-8f0e0f9d9e11599c", "shipped": true, "mail": ["sent"], "capture_ms": [447, 871], "rewind_ms": [], "seconds": 27.1}
+{"kind": "reject", "run": "run-1f1dc79d0de03cac", "shipped": false, "mail": ["void"], "capture_ms": [377, 920], "rewind_ms": [1591], "seconds": 29.9}
+{"kind": "accept", "run": "run-74c2150e990c61ce", "shipped": true, "mail": ["sent"], "capture_ms": [585, 539], "rewind_ms": [], "seconds": 26.1}
+{"kind": "reject", "run": "run-ebda47c4395b7826", "shipped": false, "mail": ["void"], "capture_ms": [356, 571], "rewind_ms": [1774], "seconds": 29.7}
+{"kind": "reject", "run": "run-cad7751d0319b3c6", "shipped": false, "mail": ["void"], "capture_ms": [291, 630], "rewind_ms": [1860], "seconds": 28.2}
+{"kind": "reject", "run": "run-e8880374b7400cdb", "shipped": false, "mail": ["void"], "capture_ms": [360, 604], "rewind_ms": [1976], "seconds": 29.0}
+{"kind": "reject, then accept", "run": "run-5032d067db536ede", "shipped": true, "mail": ["void", "sent"], "capture_ms": [356, 625, 723], "rewind_ms": [2480], "seconds": 41.0}
+{"kind": "reject", "run": "run-17844438f6e5727e", "shipped": false, "mail": ["void"], "capture_ms": [434, 670], "rewind_ms": [2396], "seconds": 29.8}
+{"kind": "reject", "run": "run-31c45859e9c281b4", "shipped": false, "mail": ["void"], "capture_ms": [469, 646], "rewind_ms": [1685], "seconds": 29.7}
+{"kind": "accept", "run": "run-4e9c5187dad23f34", "shipped": true, "mail": ["sent"], "capture_ms": [388, 637], "rewind_ms": [], "seconds": 27.8}
+{"kind": "reject", "run": "run-286bdc8fe08684ee", "shipped": false, "mail": ["void"], "capture_ms": [331, 619], "rewind_ms": [2323], "seconds": 30.8}
+{"kind": "reject", "run": "run-cc85e2e466e117b1", "shipped": false, "mail": ["void"], "capture_ms": [339, 660], "rewind_ms": [2518], "seconds": 30.3}
+{"kind": "reject", "run": "run-1b16dbd3ae770b05", "shipped": false, "mail": ["void"], "capture_ms": [302, 710], "rewind_ms": [2025], "seconds": 30.8}
+{"kind": "reject", "run": "run-0049c48cdb59b45a", "shipped": false, "mail": ["void"], "capture_ms": [313, 720], "rewind_ms": [2039], "seconds": 30.7}
+{"kind": "reject", "run": "run-505e5a2b664ece82", "shipped": false, "mail": ["void"], "capture_ms": [301, 590], "rewind_ms": [2051], "seconds": 31.1}
+{"kind": "reject, then accept", "run": "run-70a1b513e440b008", "shipped": true, "mail": ["void", "sent"], "capture_ms": [248, 636, 917], "rewind_ms": [1750], "seconds": 39.8}
+{"kind": "reject", "run": "run-72db0ad19bc6fbc1", "shipped": false, "mail": ["void"], "capture_ms": [389, 761], "rewind_ms": [2102], "seconds": 29.9}
+{"kind": "accept", "run": "run-05c9c95e2cd4cf42", "shipped": true, "mail": ["sent"], "capture_ms": [255, 649], "rewind_ms": [], "seconds": 26.5}
+{"kind": "reject", "run": "run-5871444b08872ebc", "shipped": false, "mail": ["void"], "capture_ms": [369, 736], "rewind_ms": [2184], "seconds": 31.2}
+{"kind": "reject", "run": "run-bf7517fb9269bc2e", "shipped": false, "mail": ["void"], "capture_ms": [828, 740], "rewind_ms": [1933], "seconds": 32.2}
+{"kind": "reject, then accept", "run": "run-4d7062e27e7ace2e", "shipped": true, "mail": ["void", "sent"], "capture_ms": [484, 704, 789], "rewind_ms": [2309], "seconds": 40.6}
+{"kind": "reject", "run": "run-f0400c15cb063457", "shipped": false, "mail": ["void"], "capture_ms": [472, 590], "rewind_ms": [1464], "seconds": 29.6}
+{"kind": "reject", "run": "run-a7fc8e972c665ca4", "shipped": false, "mail": ["void"], "capture_ms": [316, 813], "rewind_ms": [1719], "seconds": 30.3}
+{"kind": "reject", "run": "run-7f0de84959b46093", "shipped": false, "mail": ["void"], "capture_ms": [448, 620], "rewind_ms": [2149], "seconds": 30.7}
+{"kind": "accept", "run": "run-8d5bfbcabbc03102", "shipped": true, "mail": ["sent"], "capture_ms": [376, 599], "rewind_ms": [], "seconds": 27.1}
+{"kind": "reject, then accept", "run": "run-6ac3a2c2df21edbb", "shipped": true, "mail": ["void", "sent"], "capture_ms": [427, 668, 610], "rewind_ms": [2346], "seconds": 39.4}
+{"kind": "reject, then accept", "run": "run-e324167fc14b7c8d", "shipped": true, "mail": ["void", "sent"], "capture_ms": [252, 518, 819], "rewind_ms": [2050], "seconds": 37.9}
+{"kind": "reject, then accept", "run": "run-3e3220687c8b7f33", "shipped": true, "mail": ["void", "sent"], "capture_ms": [436, 790, 669], "rewind_ms": [1597], "seconds": 39.8}
+{"kind": "reject, then accept", "run": "run-09a8d735f1d46e64", "shipped": true, "mail": ["void", "sent"], "capture_ms": [401, 672, 651], "rewind_ms": [2049], "seconds": 40.3}
+{"kind": "reject", "run": "run-ad167d1f7f981662", "shipped": false, "mail": ["void"], "capture_ms": [292, 685], "rewind_ms": [1796], "seconds": 30.1}
+{"kind": "reject", "run": "run-ed86bbb45d1d0c1e", "shipped": false, "mail": ["void"], "capture_ms": [494, 663], "rewind_ms": [1697], "seconds": 29.3}
+{"kind": "reject, then accept", "run": "run-f7c45c10bbd07827", "shipped": true, "mail": ["void", "sent"], "capture_ms": [290, 604, 641], "rewind_ms": [2141], "seconds": 39.1}
+{"kind": "reject, then accept", "run": "run-ee7919fbf5352852", "shipped": true, "mail": ["void", "sent"], "capture_ms": [292, 597, 753], "rewind_ms": [1799], "seconds": 39.7}
+{"kind": "reject", "run": "run-8497029deb8ed1d1", "shipped": false, "mail": ["void"], "capture_ms": [304, 492], "rewind_ms": [2522], "seconds": 29.8}
+{"kind": "reject", "run": "run-18b6343a3973f142", "shipped": false, "mail": ["void"], "capture_ms": [808, 658], "rewind_ms": [1915], "seconds": 30.0}
+{"kind": "reject", "run": "run-0fb052f870fda0f9", "shipped": false, "mail": ["void"], "capture_ms": [533, 493], "rewind_ms": [2215], "seconds": 30.2}
+{"kind": "accept", "run": "run-7bcbc14dd5a298f8", "shipped": true, "mail": ["sent"], "capture_ms": [270, 593], "rewind_ms": [], "seconds": 26.1}
+{"kind": "accept", "run": "run-cb8110fe73b20192", "shipped": true, "mail": ["sent"], "capture_ms": [331, 666], "rewind_ms": [], "seconds": 25.1}
+{"kind": "reject, then accept", "run": "run-cf77e939f2923473", "shipped": true, "mail": ["void", "sent"], "capture_ms": [349, 562, 750], "rewind_ms": [2099], "seconds": 39.2}
+{"kind": "accept", "run": "run-c80645b9cf8583a3", "shipped": true, "mail": ["sent"], "capture_ms": [282, 606], "rewind_ms": [], "seconds": 26.1}
+{"kind": "reject, then accept", "run": "run-3b9e48ab2d412fff", "shipped": true, "mail": ["void", "sent"], "capture_ms": [426, 651, 773], "rewind_ms": [1760], "seconds": 39.6}
+{"kind": "reject", "run": "run-3ed23325068e69fd", "shipped": false, "mail": ["void"], "capture_ms": [240, 600], "rewind_ms": [2040], "seconds": 29.6}
+{"kind": "accept", "run": "run-34615af580cd09ca", "shipped": true, "mail": ["sent"], "capture_ms": [356, 526], "rewind_ms": [], "seconds": 26.3}
+{"kind": "accept", "run": "run-c813afc55a234cce", "shipped": true, "mail": ["sent"], "capture_ms": [364, 673], "rewind_ms": [], "seconds": 26.5}
+{"kind": "accept", "run": "run-eb6167514f9a49e9", "shipped": true, "mail": ["sent"], "capture_ms": [340, 761], "rewind_ms": [], "seconds": 27.4}
+{"kind": "reject", "run": "run-1132e21705218d3f", "shipped": false, "mail": ["void"], "capture_ms": [302, 686], "rewind_ms": [1945], "seconds": 29.2}
+{"kind": "accept", "run": "run-c9639ff39ce97f42", "shipped": true, "mail": ["sent"], "capture_ms": [393, 543], "rewind_ms": [], "seconds": 26.7}
+{"kind": "reject", "run": "run-00ef636ae0c0b4f2", "shipped": false, "mail": ["void"], "capture_ms": [347, 564], "rewind_ms": [2272], "seconds": 29.7}
+{"kind": "accept", "run": "run-98dae89d3986d868", "shipped": true, "mail": ["sent"], "capture_ms": [278, 505], "rewind_ms": [], "seconds": 23.0}
+{"kind": "reject, then accept", "run": "run-3d748f0750d2fef9", "shipped": true, "mail": ["void", "sent"], "capture_ms": [275, 538, 692], "rewind_ms": [1808], "seconds": 32.2}
+{"kind": "reject", "run": "run-dc873bc047beabae", "shipped": false, "mail": ["void"], "capture_ms": [245, 542], "rewind_ms": [1869], "seconds": 23.1}
+{"kind": "reject", "run": "run-71d3f9d4545c10ae", "shipped": false, "mail": ["void"], "capture_ms": [220, 630], "rewind_ms": [2086], "seconds": 23.2}
 {"check": "every run finished []", "passed": true}
 {"check": "30 rejected runs delivered 0 mails", "passed": true}
 {"check": "no rejected delivery is done", "passed": true}
 {"check": "30 accepted runs delivered 1 mail each", "passed": true}
 {"check": "every accepted delivery is done", "passed": true}
 {"check": "the mail server received 30 in all", "passed": true}
-{"kind": "control", "run": "run-573345c4db10c232", "shipped": false}
-{"kind": "control", "run": "run-a6fdfc81ae022985", "shipped": false}
-{"kind": "control", "run": "run-753adcd411f8a514", "shipped": false}
-{"kind": "control", "run": "run-bb47610b32963c2c", "shipped": false}
-{"kind": "control", "run": "run-6bc1797413900154", "shipped": false}
-{"kind": "control", "run": "run-1c6edd6752ed697f", "shipped": false}
-{"kind": "control", "run": "run-c64d95da3363aff8", "shipped": false}
-{"kind": "control", "run": "run-6e3d8175e73724bb", "shipped": false}
-{"kind": "control", "run": "run-4543959ad4a633c1", "shipped": false}
-{"kind": "control", "run": "run-f0d2a7df879cb8eb", "shipped": false}
+{"kind": "control", "run": "run-07660dd7651a185f", "shipped": false}
+{"kind": "control", "run": "run-f9d492b721358af5", "shipped": false}
+{"kind": "control", "run": "run-27ec4a7edee2d94c", "shipped": false}
+{"kind": "control", "run": "run-6cff217ea89876e1", "shipped": false}
+{"kind": "control", "run": "run-94d98abe6122a9ea", "shipped": false}
+{"kind": "control", "run": "run-95f9b18416f0a5a6", "shipped": false}
+{"kind": "control", "run": "run-12a131f737532030", "shipped": false}
+{"kind": "control", "run": "run-185c280f5b74c359", "shipped": false}
+{"kind": "control", "run": "run-11741ab873d8300c", "shipped": false}
+{"kind": "control", "run": "run-98ad81db03b916ae", "shipped": false}
 {"check": "control: 10 of 10 leaked though taken back", "passed": true}
-{"measure": "capture_ms", "n": 135, "median": 602, "p95": 856, "max": 1330}
-{"measure": "rewind_ms", "n": 45, "median": 2043, "p95": 2675, "max": 3362}
-{"passed": true, "failed": [], "seconds": 394}
+{"measure": "capture_ms", "n": 135, "median": 571, "p95": 917, "max": 1398}
+{"measure": "rewind_ms", "n": 45, "median": 1986, "p95": 2480, "max": 2522}
+{"passed": true, "failed": [], "seconds": 441}

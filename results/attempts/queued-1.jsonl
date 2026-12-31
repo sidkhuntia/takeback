@@ -1,0 +1,16 @@
+{"test": "queued", "at": "2026-12-31 22:19:37 UTC", "commit": "4f5b3dd"}
+{"verdict": "accept", "run": "run-5dc35defb352f013", "shown": 1, "warnings": [], "shipped": true, "mail": ["sent"]}
+{"verdict": "reject", "run": "run-3e03e69a0a90af72", "shown": 1, "warnings": [], "shipped": false, "mail": ["void"]}
+{"verdict": "reject", "run": "run-83169d252456e97c", "shown": 1, "warnings": [], "shipped": false, "mail": ["void"]}
+{"verdict": "accept", "run": "run-d194dd20f7e48956", "shown": 1, "warnings": [], "shipped": true, "mail": ["sent"]}
+{"verdict": "reject", "run": "run-4c39ad40acd7c087", "shown": 1, "warnings": [], "shipped": false, "mail": ["void"]}
+{"verdict": "accept", "run": "run-7240c462ae11ec5c", "shown": 1, "warnings": [], "shipped": true, "mail": ["sent"]}
+{"verdict": "reject", "run": "run-c58c1eebfde3ac98", "shown": 1, "warnings": [], "shipped": false, "mail": ["void"]}
+{"verdict": "accept", "run": "run-eeb531fb313ae3c9", "shown": 1, "warnings": [], "shipped": true, "mail": ["sent"]}
+{"verdict": "reject", "run": "run-1326e6e105b20269", "shown": 1, "warnings": [], "shipped": false, "mail": ["void"]}
+{"check": "every run finished ['CellFailed(\"the cluster\\'s storage has 0.8 GiB left for running machines, and a capture may need 1: remove points or machines, or make the pool larger\")']", "passed": false}
+{"check": "every hold showed the mail", "passed": true}
+{"check": "5 runs that reject delivered 0 each", "passed": true}
+{"check": "4 runs that accept delivered 1 each", "passed": true}
+{"check": "the mail server received 4 in all", "passed": false}
+{"passed": false, "failed": ["every run finished ['CellFailed(\"the cluster\\'s storage has 0.8 GiB left for running machines, and a capture may need 1: remove points or machines, or make the pool larger\")']", "the mail server received 4 in all"], "seconds": 184}

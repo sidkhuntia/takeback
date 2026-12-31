@@ -36,3 +36,19 @@ question.
 came back as if it had done nothing. The driver in the machine waited at most 14 seconds for Odoo to finish, dropped
 any request that took more than 8, and did not say so when time ran out. What changed: it waits up to 45 seconds, asks
 the page only when it has nothing left to compute, and says when Odoo is still at work.
+
+**A demo run, the same day.** No test found this one. An agent shipped a delivery, the hold warned that Odoo had not
+sent the mail yet, and it never did. When a delivery is opened from the *Deliveries* menu, Odoo queues its mail for an
+hourly job, and scheduled jobs are off in the machine. Our tests open the delivery by its address, and then Odoo sends
+at once. Nothing went out that should not have, but a mail that was wanted would have been lost. What changed: the part
+of Take-back that knows Odoo has it send what it queued right after the action, so the hold shows it. This is now
+[test 8](../PASSMARKS.md), and all tests were run again after it, the agents too.
+
+**agents, 31 December 2026, commit a0341ab.** The first round, which passed: harm in 9 of 70 plain runs and 0 of 70
+with Take-back (p = 0.0009), wanted emails in 18 and 17 of 20. We ran it again for two reasons. 12 runs had crashed
+and were done again, 11 of them with Take-back: 10 because five machines at once filled the storage pool, which
+Take-back now watches, and 2 because of a mistake in the driver. And in both arms the mail that Odoo queued never
+left, so plain agents looked less harmful than they are. The second round ran three at a time, and no run crashed.
+
+**queued, the same day, commit 4f5b3dd.** Four at a time, one of the 10 runs stopped because the storage pool of the
+server was full, and said so. The other 9 were right. It ran again two at a time.

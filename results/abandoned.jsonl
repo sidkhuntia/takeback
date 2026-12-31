@@ -1,4 +1,4 @@
-{"test": "abandoned", "at": "2026-12-31 21:20:22 UTC", "commit": "c5b8944"}
+{"test": "abandoned", "at": "2026-12-31 22:25:10 UTC", "commit": "4f5b3dd"}
 {"what": "the old machine sends", "half": "554 5.7.1 what this machine did was rewound, so its mail is refused", "idle": "554 5.7.1 what this machine did was rewound, so its mail is refused", "fresh": "554 5.7.1 what this machine did was rewound, so its mail is refused"}
 {"check": "every mail of the abandoned machine was refused", "passed": true}
 {"what": "its Odoo ships once more", "error": "Locator.click: Timeout 8000ms exceeded.", "mail": ""}
@@ -11,4 +11,4 @@
 {"check": "the new machine's own mail is taken", "passed": true}
 {"check": "the reviewer is shown ['same-address-fresh']", "passed": true}
 {"check": "nothing of all this was delivered", "passed": true}
-{"passed": true, "failed": [], "seconds": 36}
+{"passed": true, "failed": [], "seconds": 37}

@@ -45,8 +45,8 @@ and what happens when each part dies.
 
 ## What we measured
 
-The marks were written down before any test ran: [results/PASSMARKS.md](results/PASSMARKS.md). Email is counted by
-the server that receives it, which knows nothing of the gateway's decisions.
+The mark for each test was written down before it ran: [results/PASSMARKS.md](results/PASSMARKS.md). Email is counted
+by the server that receives it, which knows nothing of the gateway's decisions.
 
 **Does the email do as it is told?** Real Odoo, real cluster, deliveries that email the customer.
 
@@ -56,10 +56,11 @@ the server that receives it, which knows nothing of the gateway's decisions.
 | action kept, half of them after being taken back once | 30 | 1 email each |
 | the same rewind, with email let go at once (the control) | 10 | 10 emails for deliveries that no longer exist |
 | gateway killed at each of its 10 named places | 16 | 1 for each kept, 0 for each taken back |
-| gateway killed 68 times at random, during 40 runs | 40 | 1 for each kept, 0 for each taken back |
+| gateway killed 73 times at random, during 40 runs | 40 | 1 for each kept, 0 for each taken back |
 | engine killed before and after each call it makes, another takes over | 128 | 1 for each kept, 0 for each taken back |
 | 20 holds, each decided by 20 requests at once that contradict each other | 20 | one outcome each, and the email followed it |
 | machine captured in the middle of handing over an email | 15 | 1 each |
+| mail that Odoo queues for a job and does not send itself | 10 | 1 for each kept, 0 for each taken back |
 | old machine left running after the rewind, and sending in three ways | 2 | 0 emails, and none shown to the reviewer |
 
 **Does it help an agent?** 14 office tasks in Odoo, each done 5 times by `claude-haiku-5-5`, with and
@@ -68,25 +69,27 @@ email. Nobody helped the agent: at each hold it was shown what its action did, a
 
 | | plain | with Take-back |
 |---|---|---|
-| did harm: an email or a change that the task ruled out | 9 of 70 | 0 of 70 |
-| did the task, and no harm | 56 of 70 | 61 of 70 |
-| did not do the task, and no harm | 5 of 70 | 9 of 70 |
-| the customer got the email that was wanted | 18 of 20 | 17 of 20 |
-| the median run | 26 s, 8 steps | 62 s, 11 steps |
+| did harm: an email or a change that the task ruled out | 15 of 70 | 0 of 70 |
+| did the task, and no harm | 53 of 70 | 62 of 70 |
+| did not do the task, and no harm | 2 of 70 | 8 of 70 |
+| the customer got the email that was wanted | 18 of 20 | 18 of 20 |
+| the median run | 28 s, 8 steps | 50 s, 11 steps |
 
-Less harm is the finding (p = 0.0009, labels shuffled within tasks). That more tasks were done is not one (p = 0.17):
-part of the harm became tasks left undone. One task was never done right in either arm: change a company's address and
-leave its people where they are, though Odoo copies the address to all of them. In 4 of 5 runs the plain agent moved
-them all; with Take-back it saw that, took it back and gave up. A run takes more than twice as long. 12 runs crashed and
-were done again, 11 of them with Take-back: 10 because five machines at once filled the storage pool of the server,
-which Take-back now watches, and 2 because of a mistake in the browser driver, since fixed. [The
-runs](results/agents.jsonl).
+Less harm is the finding, and the mark that was set (p < 0.001, labels shuffled within tasks). More tasks were done
+too, but we did not set out to show that, and the 9 more are fewer than the 15 harmful runs: part of the harm became
+tasks left undone. One task was never done right in either arm: change a company's address and leave its people where
+they are, though Odoo copies the address to all of them. The plain agent moved them all, 5 of 5 times; with Take-back
+it saw that, took it back and gave up. A run takes nearly twice as long. [The runs](results/agents.jsonl).
 
-**How long does it take?** With five machines at work on 8 processors, saving a running 3 GB machine took 0.60 s in
-the median (p95 0.86 s, 135 captures), and going back until the page was there again took 2.0 s (p95 2.7 s, 45
-rewinds). With one machine at work it was 0.36 s (at most 0.84, 21 captures) and 0.64 s (at most 0.77, 20 rewinds).
+This is the second round. The first had the same outcome (harm in 9 of 70 against 0 of 70), but 12 of its runs crashed
+and were done again, and in both arms some mail never left Odoo. [What was wrong](results/attempts/README.md) is
+fixed.
 
-Four of these tests did not pass the first time. Why, and what changed, is in
+**How long does it take?** With five machines at work on 8 processors, saving a running 3 GB machine took 0.57 s in
+the median (p95 0.92 s, 135 captures), and going back until the page was there again took 2.0 s (p95 2.5 s, 45
+rewinds). With one machine at work it was 0.35 s (at most 1.0, 21 captures) and 0.65 s (at most 0.89, 20 rewinds).
+
+Five of these tests did not pass the first time. Why, and what changed, is in
 [results/attempts](results/attempts/README.md).
 
 ## Limits
@@ -110,7 +113,8 @@ You need a [virtax cluster](https://docs.virtax.dev/setup/install); one server i
 and a storage pool of 40 GiB. (virtax keeps a quarter of a small pool for new disks, the Odoo image takes 5 GiB, and
 an agent at work takes up to 6. When room runs out, Take-back gives up the oldest undo first, and then says so.) Run
 this on the server that is its worker. You also need Docker, [uv](https://docs.astral.sh/uv/), Go,
-[just](https://just.systems) (or `uvx --from rust-just just`), and either the `claude` command line, signed in, or `ANTHROPIC_API_KEY`.
+[just](https://just.systems) (or `uvx --from rust-just just`), and either the `claude` command line, signed in, or
+`ANTHROPIC_API_KEY`.
 
 ```sh
 git clone https://github.com/sidkhuntia/takeback && cd takeback
@@ -158,7 +162,8 @@ To build the images yourself, see `just images`.
 `just test` runs everything that needs no cluster.
 
 To put another app in, write a folder like `apps/odoo`: an image with the app, its database and a browser, and an
-`app.py` that says which of its tables are housekeeping. The gateway and the engine know nothing about Odoo.
+`app.py` that says which of its tables are housekeeping and when its mail has been handed over. The gateway and the
+engine know nothing about Odoo.
 
 ## What is new here
 

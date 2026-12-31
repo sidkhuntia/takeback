@@ -146,7 +146,9 @@ refused with 409.
   for an agent to work in, not a layer under a system that people are using at the same time.
 - **The app has to be in the machine**, with its database. Software that somebody else hosts can not be rewound.
 - **Effects that come later** are caught before the next action, not before they happen: something that a timer saves
-  after the hold is held when the agent does its next thing. Odoo's own scheduled jobs are off in the image.
+  after the hold is held when the agent does its next thing. Odoo's own scheduled jobs are off in the image. The one
+  that matters here, which sends queued mail, is done by Take-back right after each action. Mail that shows up after
+  the last action, when nobody is left to ask, is never sent.
 - **The app may believe that it sent a deleted email.** Take-back told it "250". If a hold is kept and its mail
   deleted, Odoo's history still says that the mail went out. Taking the action back removes that too.
 - **One gateway per worker, with its ledger on that worker's disk.** If the disk is lost, so are the decisions.

@@ -1,0 +1,17 @@
+{"test": "queued", "at": "2026-12-31 23:30:14 UTC", "commit": "4f5b3dd"}
+{"verdict": "accept", "run": "run-191f58425eb684c2", "shown": 1, "warnings": [], "shipped": true, "mail": ["sent"]}
+{"verdict": "reject", "run": "run-c4827e0b15b578cc", "shown": 1, "warnings": [], "shipped": false, "mail": ["void"]}
+{"verdict": "accept", "run": "run-a9fc06bd4d563bfc", "shown": 1, "warnings": [], "shipped": true, "mail": ["sent"]}
+{"verdict": "reject", "run": "run-26f5899d51dbc6e0", "shown": 1, "warnings": [], "shipped": false, "mail": ["void"]}
+{"verdict": "accept", "run": "run-37864e80e365001a", "shown": 1, "warnings": [], "shipped": true, "mail": ["sent"]}
+{"verdict": "reject", "run": "run-7655b0dae587e133", "shown": 1, "warnings": [], "shipped": false, "mail": ["void"]}
+{"verdict": "accept", "run": "run-07b1ff6d476d322d", "shown": 1, "warnings": [], "shipped": true, "mail": ["sent"]}
+{"verdict": "reject", "run": "run-d090c39c8e38f307", "shown": 1, "warnings": [], "shipped": false, "mail": ["void"]}
+{"verdict": "accept", "run": "run-1995164a35795466", "shown": 1, "warnings": [], "shipped": true, "mail": ["sent"]}
+{"verdict": "reject", "run": "run-cecc19c9e9ab9c90", "shown": 1, "warnings": [], "shipped": false, "mail": ["void"]}
+{"check": "every run finished []", "passed": true}
+{"check": "every hold showed the mail", "passed": true}
+{"check": "5 runs that reject delivered 0 each", "passed": true}
+{"check": "5 runs that accept delivered 1 each", "passed": true}
+{"check": "the mail server received 5 in all", "passed": true}
+{"passed": true, "failed": [], "seconds": 164}
