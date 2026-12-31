@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -31,6 +32,28 @@ KEEP = 8  # how many accepted actions can still be undone: each keeps a point
 
 class NotNow(Exception):
     """Asked for something that the state of the session does not allow."""
+
+
+def in_words(action: dict, page: dict) -> str:
+    """An action as a person would say it: the ref of an element becomes the name it has on the page."""
+    kind, text = action["action"], str(action.get("text", ""))[:80]
+    found = re.search(
+        rf"- (\w+)(?: \"((?:[^\"\\]|\\.)*)\")?[^\n]*\[ref={re.escape(str(action.get('ref')))}\]", page.get("page", "")
+    )
+    name = re.sub("[\ue000-\uf8ff]", "", found[2] or "").strip()[:60] if found else ""
+    what = f"“{name}”" if name else f"a {found[1]}" if found and found[1] != "generic" else "the page"
+    match kind:
+        case "click":
+            return f"Clicks {what}"
+        case "fill" | "type":
+            return f"Writes “{text}” in {what}"
+        case "press":
+            return f"Presses {action.get('key')}"
+        case "goto":
+            return f"Opens {action.get('url')}"
+        case "back":
+            return "Goes back a page"
+    return kind.capitalize()
 
 
 @dataclass
@@ -153,12 +176,15 @@ class Session:
         cut = self._cut = await self._capture(action)
         captured = time.monotonic()
         before = self.page
+        label = in_words(action, before)
+        self.tell("capture", cut=cut["id"], label=label, capture_ms=round((captured - began) * 1000))
         self.page = await self.cell.ask("act", a=action, shot=self.shots)
         done = time.monotonic()
         self.tell(
             "act",
             cut=cut["id"],
             action=action,
+            label=label,
             error=self.page.get("error"),
             box=self.page.get("box"),
             shot=self.page.get("shot"),

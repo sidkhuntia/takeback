@@ -8,7 +8,7 @@ requires-python = ">=3.10"
 dependencies = ["virtax>=0.1.27", "aiohttp>=3.10"]
 
 [project.optional-dependencies]
-api = ["anthropic>=0.80"]
+api = ["anthropic>=2.25"]
 
 [project.scripts]
 takeback = "takeback.cli:main"

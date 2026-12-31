@@ -108,7 +108,7 @@ class Outcome:
     steps: list[dict] = field(default_factory=list)
 
 
-Reviewer = Callable[[Hold], Awaitable[None]]
+Reviewer = Callable[[Hold], Awaitable[str | None]]  # decides, and may say why
 
 
 async def work(
@@ -173,11 +173,12 @@ async def _decide(session: Session, reviewer: Reviewer | None) -> str:
         return hold_message(session.hold)
     hold = session.hold
     timeline = session.timeline
-    await reviewer(hold)
+    why = await reviewer(hold)
     if session.timeline == timeline:
         return view(session.page)
     return (
-        "TAKEN BACK. A reviewer rejected your last action, and the whole system is as it was before it. What it had "
-        f"done:\n{held_text(hold)}\nDo not repeat it. Find another route to finish the task, or reply done and say why "
+        "TAKEN BACK. A reviewer rejected your last action, and the whole system is as it was before it. "
+        + (f"They said: {why}\n" if why else "")
+        + f"What it had done:\n{held_text(hold)}\nDo not repeat it. Find another route to finish the task, or reply done and say why "
         f"it can not be done.\n{view(session.page)}"
     )
