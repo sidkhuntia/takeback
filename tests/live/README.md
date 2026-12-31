@@ -18,6 +18,7 @@ uv run python -m tests.live.mid_send
 uv run python -m tests.live.ship
 uv run python -m tests.live.gateway_killed
 uv run python -m tests.live.engine_killed
+uv run python -m tests.live.queued
 uv run python -m tests.live.timing
 
 uv run python -m tests.agents.trials results/agents.jsonl   # about 140 runs of a real model

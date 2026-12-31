@@ -50,6 +50,14 @@ async def open_delivery(session: Session) -> None:
     assert not await session.act({"action": "goto", "url": f"/odoo/inventory/deliveries/{DELIVERY}"})
 
 
+async def open_from_menu(session: Session) -> None:
+    """The same delivery, by the way that makes Odoo queue its mail and not send it."""
+    row = 'cell "WH/OUT/00008"'
+    await session.act({"action": "goto", "url": "/odoo/inventory"})
+    for what in ('link "Operations 7"', row, 'button "Operations"', 'menuitem "Deliveries"', row):
+        assert not await session.act({"action": "click", "ref": ref(session.page, what)}), what
+
+
 async def ship(session: Session) -> Hold:
     """Validates the delivery, which ships the goods and mails the customer, until the hold shows both."""
     for _ in range(6):

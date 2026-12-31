@@ -70,25 +70,35 @@ async def mail_settled(cell: Cell, changes: list[Change], limit: float = 4) -> l
     """Waits until Odoo has handed over the mail that these changes made, and says which it has not.
 
     Odoo sends after its transaction has committed. The gateway sees only mail that reached it, so a mail still on its
-    way would be missing from what the reviewer is shown. This asks the app itself."""
+    way would be missing from what the reviewer is shown. This asks the app itself.
+
+    Some mail Odoo does not send but queues for a job that runs every hour; a delivery that was opened from the menu
+    does that, and the same one opened by its address does not. Scheduled jobs are off in the machine, so this does
+    what the job would: it has Odoo send them, now, while it can still be seen what caused them."""
     made = sorted({c.id for c in changes if c.table == "mail_mail" and c.op == "INSERT" and c.id})
     if not made:
         return []
-    end = asyncio.get_running_loop().time() + limit
+    now = asyncio.get_running_loop().time
+    began, pushed = now(), False
     while True:
         rows = await cell.ask(
             "sql",
-            q="select mm.id||'|'||mm.state||'|'||coalesce(m.subject,'')||'|'||coalesce(mm.failure_reason,'') "
+            q="select mm.id||'|'||mm.state||'|'||(mm.scheduled_date > now() at time zone 'utc' is true)||'|'"
+            "||coalesce(m.subject,'')||'|'||coalesce(mm.failure_reason,'') "
             "from mail_mail mm join mail_message m on m.id=mm.mail_message_id "
             f"where mm.id in ({','.join(made)}) and mm.state in ('outgoing','exception')",
         )
-        waiting = [line.split("|", 3) for line in rows["out"].split("\n") if line]
-        if not any(state == "outgoing" for _, state, _, _ in waiting) or asyncio.get_running_loop().time() > end:
+        left = [line.split("|", 4) for line in rows["out"].split("\n") if line]
+        queued = [int(id) for id, state, later, *_ in left if state == "outgoing" and later == "false"]
+        if queued and not pushed and now() - began > 0.5:
+            pushed = True
+            await cell.ask("call", model="mail.mail", method="send", args=[queued])
+        elif not queued or now() - began > limit:
             return [
                 f'Odoo has not sent "{subject[:80]}" yet and may still do so'
                 if state == "outgoing"
                 else f'Odoo could not hand over "{subject[:80]}": {why[:120]}'
-                for _, state, subject, why in waiting
+                for _, state, _, subject, why in left
             ]
         await asyncio.sleep(0.1)
 

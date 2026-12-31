@@ -108,6 +108,14 @@ class Browser:
             seen["shot"] = base64.b64encode(self.page.screenshot(type="jpeg", quality=62)).decode()
         return seen
 
+    def call(self, model, method, args):
+        """Calls a method of Odoo as the user who is signed in, without touching the page."""
+        params = {"model": model, "method": method, "args": args, "kwargs": {}}
+        answer = self.page.request.post(ODOO + "/web/dataset/call_kw", data={"jsonrpc": "2.0", "params": params}).json()
+        if "error" in answer:
+            raise RuntimeError(answer["error"]["data"]["message"])
+        return answer.get("result")
+
     def act(self, a):
         """Does one action. Answers where on the page it was done, for whoever watches."""
         page, kind, box = self.page, a["action"], None
@@ -242,6 +250,8 @@ def handle(browser, wakes, q):
         return {"changes": changes(q["since"])}
     if do == "sql":
         return {"out": sql(q["q"])}
+    if do == "call":
+        return {"out": browser.call(q["model"], q["method"], q["args"])}
     if do == "cut-connections":
         return {"cut": wakes.cut()}
     raise ValueError(do)
