@@ -7,7 +7,10 @@ never leaves.
 
 ![The screen while an action is held: the email it would send, what it saved, and the choice to keep it or take it back](docs/screen.png)
 
-**Watch it in your browser.** Two recorded runs of the same agent with the same task:
+**[Watch the video](https://takeback.sidkhuntia.in/video/)** (2:33): the mistake, the same task taken back and done
+again, and how it is built. Both runs in it are live; the narration is a generated voice.
+
+**Or step through it in your browser.** Two recorded runs of the same agent with the same task:
 [without Take-back, the customer gets the email](https://takeback.sidkhuntia.in/mistake/), and
 [with it, the shipment is taken back, done again, and kept without its email](https://takeback.sidkhuntia.in/take-back/).
 They are in [docs/demo](docs/demo) too.
@@ -163,7 +166,8 @@ To build the images yourself, see `just images`.
 | [gateway/](gateway) | the mail gateway: ledger, SMTP server, relay, control API, and `outside`, a mail server for tests |
 | [takeback/](takeback) | the engine, the agent, the command line and the screen |
 | [apps/odoo/](apps/odoo) | the Odoo machine: its image, the browser driver in it, and what its changes are called |
-| [docs/](docs) | the design, and two recorded runs |
+| [docs/](docs) | the design, the video, and two recorded runs |
+| [site/](site) | the few lines that serve the video at takeback.sidkhuntia.in |
 | [tests/](tests) | unit tests, the [live tests](tests/live) and the [agent trials](tests/agents) |
 | [results/](results) | the pass marks, written before the tests, and every run of each test |
 
@@ -175,7 +179,8 @@ engine know nothing about Odoo.
 
 ## What is new here
 
-All of it was written for the hackathon; there is no earlier project under it. The parts we think are new:
+Everything in this repository was written during the hackathon, from the first commit on 31 December 2026; there is no
+earlier project under it. virtax, Odoo, Postgres and Playwright are other people's work. The parts we think are new:
 
 - undo for a whole app under an agent, by capturing the running machine and not by replaying or compensating
 - a mail server that belongs to a branch of time: it knows which fork is calling, before that fork has run an

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take-back: the video</title>
+<meta name="description" content="Undo for AI agents, in two and a half minutes: a live run without Take-back, the same task with it, and how it is built.">
+<meta property="og:title" content="Take-back: undo for AI agents">
+<meta property="og:image" content="https://takeback.sidkhuntia.in/video/poster.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 9h14a7 7 0 0 1 0 14H9' fill='none' stroke='%231d6b57' stroke-width='4'/><path d='M12 16l-7 7 7 7' fill='none' stroke='%231d6b57' stroke-width='4'/></svg>">
+<style>
+@font-face { font-family: Barlow; font-weight: 400; src: url(../take-back/barlow-400.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 600; src: url(../take-back/barlow-600.woff2) format("woff2"); }
+:root { color-scheme: light; }
+* { box-sizing: border-box; margin: 0; }
+body { background: #eaefed; color: #16201c; font: 400 17px/1.55 Barlow, "Helvetica Neue", Arial, sans-serif; }
+main { max-width: calc((100vh - 190px) * 16 / 9); min-width: min(100%, 720px); margin: 0 auto; padding: 20px 24px 48px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; padding-bottom: 16px; }
+h1 { flex: 1; font-size: 24px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+a { color: #1d6b57; text-underline-offset: 3px; }
+a:focus-visible, summary:focus-visible, video:focus-visible { outline: 3px solid #7fb8a6; outline-offset: 2px; }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: #16201c; }
+p { max-width: 75ch; padding-top: 16px; }
+details { padding-top: 16px; }
+summary { cursor: pointer; font-weight: 600; }
+@media (max-width: 600px) { main { padding: 16px 16px 40px; } h1 { flex: 1 0 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Take-back: undo for AI agents</h1>
+    <a href="https://github.com/sidkhuntia/takeback">Code and results</a>
+    <a href="/mistake/">Replay without it</a>
+    <a href="/take-back/">Replay with it</a>
+  </header>
+  <video controls playsinline preload="metadata" poster="poster.jpg" src="takeback.mp4"></video>
+  <p>Both runs are live, on a virtax cluster, recorded on 2 January 2027. They are sped up or slowed down where the
+    corner says so. A script moves the reviewer's mouse. The narration is a generated voice.</p>
+  <details>
+    <summary>What is said</summary>
+    <p>This agent works in Odoo, a business app. Its job is to mark one delivery as done, and make sure the customer gets no email. It finds the delivery, and presses Validate. Odoo marks it as done, and emails the customer by itself. The agent did nothing strange, and it sees the problem only afterwards. The email has arrived, and nothing brings it back.</p>
+    <p>This is Take-back. Same agent, same task. Before every action, virtax captures the whole running machine: Odoo, its database, and the browser. Then the action really happens. Here it stops. Take-back shows what was saved, and that an email is waiting. Nothing has left yet. So we take it back, and tell the agent why. In under two seconds, the whole machine is where it was before the click. The delivery is open again, the old branch is given up, and the customer got nothing. The agent goes on from there, and does it again. This time we keep the shipment, and delete the email. The delivery is done, and nobody was mailed.</p>
+    <p>Going back is the easy half. virtax does that. The hard part is everything outside the machine. The old machine may still be running, halfway through sending. An email may be in flight during the capture. And the email gateway itself may crash. So the gateway is a virtax host service, with a ledger. It asks virtax who is calling, down to the branch, and refuses branches that were given up. Every decision is written down before anything acts on it. This is the ledger of the run you just saw.</p>
+    <p>What counts as a pass was written down first. Then we tried to break it. The gateway was killed seventy-three times. The engine, a hundred and twenty-eight times. And each of twenty holds got twenty contradicting decisions at once. Every kept action sent exactly one email. Every rejected one sent none. Then a real agent did fourteen office tasks, five times each. Without Take-back, it did harm in fifteen of seventy runs. With it, in none. That has a price. A run takes nearly twice as long.</p>
+    <p>Take-back holds email only, for one agent, in a self-hosted app. The code, every test run, and the limits are in the repository. Take-back. Undo for AI agents.</p>
+  </details>
+</main>
+</body>
+</html>

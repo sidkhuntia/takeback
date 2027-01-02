@@ -1,7 +1,8 @@
-// The two recordings in docs/demo, as a site: pnpm dlx wrangler deploy
+// The video and the two recordings in docs/demo, as a site: pnpm dlx wrangler deploy
 {
   "name": "takeback-demo",
+  "main": "site/worker.js",
   "compatibility_date": "2026-10-01",
-  "assets": { "directory": "./docs/demo" },
+  "assets": { "directory": "./docs/demo", "binding": "ASSETS", "run_worker_first": ["/video/*.mp4"] },
   "routes": [{ "pattern": "takeback.sidkhuntia.in", "custom_domain": true }]
 }
