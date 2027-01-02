@@ -7,8 +7,8 @@ never leaves.
 
 ![The screen while an action is held: the email it would send, what it saved, and the choice to keep it or take it back](docs/screen.png)
 
-**[Watch the video](https://takeback.sidkhuntia.in/video/)** (2:33): the mistake, the same task taken back and done
-again, and how it is built. Both runs in it are live; the narration is a generated voice.
+**[Watch the video](https://takeback.sidkhuntia.in/video/)** (2:46): what goes wrong without it, the same task
+with it, and how it is built. Both runs in it are live; the narration is a generated voice.
 
 **Or step through it in your browser.** Two recorded runs of the same agent with the same task:
 [without Take-back, the customer gets the email](https://takeback.sidkhuntia.in/mistake/), and
